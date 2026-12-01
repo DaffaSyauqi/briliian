@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Sitemap: http://web.lppmusb.org/?sitemapindex.xml
+Sitemap: http://web.lppmusb.org/?sitemap278.xml
+Sitemap: http://web.lppmusb.org/?sitemap526.xml
+Sitemap: http://web.lppmusb.org/?sitemap642.xml
+Sitemap: http://web.lppmusb.org/?sitemap80.xml
+Sitemap: http://web.lppmusb.org/?sitemap347.xml
+Sitemap: http://web.lppmusb.org/search.php?sitemap135.xml

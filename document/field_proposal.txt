@@ -1,0 +1,42 @@
+Nama Ketua Tim	
+NIDN
+Fakultas/Direktorat	
+Program Studi	
+Bidang Keahlian	
+Sedang melaksanakan program PKM lainnya?
+Nama Anggota 1	
+NIDN Anggota 1	
+Bidang Keahlian Anggota 1	
+Nama Anggota 2	
+NIDN Anggota 2	
+Bidang Keahlian Anggota 2	
+Nama Anggota 3	
+NIDN Anggota 3	
+Bidang Keahlian Anggota 3	
+Nama Anggota 4	
+NPM Anggota 4	
+Bidang Keahlian Anggota 4	
+Nama Anggota 5	
+NPM Anggota 5	
+Bidang Keahlian Anggota 5	
+Nama Instansi Mitra	
+Nama Ketua/Penanggungjawab Mitra	
+Wilayah Mitra (Desa/Kecamatan)	
+Kabupaten/Kota	
+Propinsi	
+I. JUDUL	
+II. ANALISIS SITUASI	
+III. TINJAUAN PUSTAKA	
+IV. IDENTIFIKASI DAN PERUMUSAN MASALAH	
+V. TUJUAN KEGIATAN	
+VI. MANFAAT KEGIATAN	
+VII. KERANGKA PEMECAHAN MASALAH	
+VIII. KHALAYAK SASARAN STRATEGIS	
+IX. KETERKAITAN	
+X. METODE PELAKSANAAN	
+XI. RENCANA LUARAN	
+XII. RANCANGAN EVALUASI	
+XIII. RENCANA DAN JADWAL PENGABDIAN	
+XIV. DAFTAR PUSTAKA	
+Upload File PDF
+

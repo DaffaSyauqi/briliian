@@ -1,0 +1,14 @@
+# Runtime logs
+error_log
+*.log
+
+# Malware / leftover WordPress files
+wp-content/
+
+# Local environment
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
