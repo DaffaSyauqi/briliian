@@ -23,7 +23,17 @@ if(!isset($_SESSION['str_user_id']))
    print "<a href=\"index.php\" target=\"_parent\">Back Login</a><hr width=\"80%\"></center>\n";
    exit;
 }
+$_REQUEST += [
+  'proc' => '',
+  'filter' => '',
+  'kyw' => '',
+  'awal' => '',
+  'id' => '',
+  'asal' => '',
+];
 $proc = $_REQUEST['proc']; 
+$id = $_REQUEST['id'];
+$isi = "";
 $userid=$_SESSION['str_user_id'];
 $type_user=$_SESSION['type_user'];
 
@@ -666,6 +676,7 @@ function opt_clientid($conn,$clientid) {
 //  FUNCTION LIST DATA
 //-------------------------------------------
 function list_data($conn,$filter,$kyw,$AWAL,$JUM,$ACL) { 
+  $cmd_count = "";
   $userid= $_SESSION['str_user_id'];
   $type_user=$_SESSION['type_user'];
   // Program Studi
@@ -768,6 +779,7 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM,$ACL) {
    print "</td></tr></table>\n";  
    print "<table border=0 style=\"border-collapse:collapse\" cellpadding=\"5\" width=\"100%\"> \n"; 
    
+   $jml = 0;
    $no = $AWAL;   
    $baris = 0;   
    while($data=$hasil->fetch_assoc()) 
@@ -898,7 +910,7 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM,$ACL) {
 //  FUNCTION Statistik Dosen bimbingan
 //-------------------------------------------
 function statistik_dosen($conn,$filter,$kyw,$AWAL,$JUM) { 
-  
+  $cmd_count = "";
   $prodi = "";
   $cmd_sql = "SELECT * from dosen  ";
 // Filter 
@@ -1068,6 +1080,7 @@ $cmd_sql ="UPDATE dosen set dosen_email='$dosen_email', dosen_id='$dosen_id',dos
 //  FUNCTION PDF FORMAT
 //-------------------------------------------
 function download_pdf($conn,$filter,$kyw,$AWAL,$JUM) { 
+    $cmd_count = "";
     require_once "circle.php"; 
 //-------------------------------------------
   $posX = "145";

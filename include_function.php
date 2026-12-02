@@ -250,6 +250,7 @@ function get_dosen_userid($conn,$id) {
 //-----------------------------
 //--------------------------------------------
 function get_application_name($conn) {
+  $hasil = "";
   $cmd_sql = "SELECT * from info_app   ";
   //$hsl = mysql_query($cmd_sql);
   $hsl = $conn->query($cmd_sql); 
@@ -261,6 +262,7 @@ function get_application_name($conn) {
 }
 //--------------------------------------------
 function get_application_logo($conn) {
+  $hasil = "";
   $cmd_sql = "SELECT app_logo from info_app   ";
   $hsl = $conn->query($cmd_sql); 
   while($data=$hsl->fetch_assoc())  
@@ -271,6 +273,7 @@ function get_application_logo($conn) {
 }
 //--------------------------------------------
 function get_application_version($conn) {
+  $hasil = "";
   $cmd_sql = "SELECT app_version from info_app   ";
   $hsl = $conn->query($cmd_sql); 
   while($data=$hsl->fetch_assoc())  
@@ -280,6 +283,7 @@ function get_application_version($conn) {
   return $hasil;
 }
 function get_application_description($conn) {
+  $hasil = "";
   $cmd_sql = "SELECT app_description from info_app   ";
   $hsl = $conn->query($cmd_sql); 
   while($data=$hsl->fetch_assoc())    
@@ -293,6 +297,7 @@ function get_application_description($conn) {
 //--------------------------------------------
 function get_company_name($conn) {
  
+  $hasil = "";
   $cmd_sql = "SELECT company_name from info_company   ";
   $hsl = $conn->query($cmd_sql); 
   while($data=$hsl->fetch_assoc())   
@@ -304,6 +309,7 @@ function get_company_name($conn) {
 //--------------------------------------------
 function get_company_logo($conn) {
 
+  $hasil = "";
   $cmd_sql = "SELECT company_logo from info_company ";
   $hsl = $conn->query($cmd_sql); 
   while($data=$hsl->fetch_assoc())  
@@ -315,6 +321,7 @@ function get_company_logo($conn) {
 //--------------------------------------------
 function get_company_address($conn) {
 
+  $hasil = "";
   $cmd_sql = "SELECT * from info_company ";
   $hsl = $conn->query($cmd_sql);
   while($data=$hsl->fetch_assoc()) 
@@ -348,6 +355,7 @@ function opt_user_roles($conn,$usr,$user_type) {
 //--------------------------------------------
 function opt_fakultas($conn,$id) {
 
+  $hasil = "";
   $cmd_sql = "SELECT * from stru_fakultas ";
   $hsl = $conn->query($cmd_sql);
   while($data=$hsl->fetch_assoc())
@@ -365,6 +373,7 @@ function opt_fakultas($conn,$id) {
 //--------------------------------------------
 function get_fakultas_kop_logo($conn,$id) {
 
+  $hasil = "";
   $cmd_sql = "SELECT fakultas_kop_surat from fakultas WHERE fakultas_id='$id'";
   $hsl = $conn->query($cmd_sql);
   while($data=$hsl->fetch_assoc()) 
@@ -378,6 +387,7 @@ function get_fakultas_kop_logo($conn,$id) {
 //--------------------------------------------
 function opt_prodi($conn,$id) {
 
+  $hasil = "";
   $cmd_sql = "SELECT * from stru_prodi ";
   $hsl = $conn->query($cmd_sql);
   while($data=$hsl->fetch_assoc()) 
@@ -421,6 +431,7 @@ function get_prodi_format_surat($conn,$id) {
 //--------------------------------------------
 function get_prodi_kop_logo($conn,$id) {
 
+  $hasil = "";
   $cmd_sql = "SELECT prodi_kop_surat from stru_prodi WHERE prodi_id='$id'";
   $hsl = $conn->query($cmd_sql);
   while($data=$hsl->fetch_assoc())
@@ -470,6 +481,7 @@ function fakultas_name($conn,$id) {
 //--------------------------------------------
 function opt_jenjang($conn,$id) {
 
+  $hasil = "";
   $cmd_sql = "SELECT * from jenjang_studi ";
   $hsl = $conn->query($cmd_sql);
   while($data=$hsl->fetch_assoc()) 
@@ -531,6 +543,7 @@ function fakultas_name_dekan_wadekan($conn,$id) {
 // Dosen Option Name
 //--------------------------------------------
 function opt_dosen($conn,$id) {
+  $hasil = "";
   $hasil .= "<option value=\"0\"></option> ";
   $cmd_sql = "SELECT * from dosen ORDER BY dosen_name";
   $hsl = $conn->query($cmd_sql);
@@ -545,6 +558,7 @@ function opt_dosen($conn,$id) {
   return $hasil;
 }
 function opt_dosen_prodi($conn,$id,$prodi) {
+  $hasil = "";
   $hasil .= "<option value=\"\"></option> ";
   $cmd_sql = "SELECT * from dosen ";
   if($prodi <> "") {
@@ -624,6 +638,7 @@ function dosen_nidn_from_userid($conn,$userid) {
 //--------------------------------------------
 function opt_blood_type($conn,$id) {
 
+  $hasil = "";
   $cmd_sql = "SELECT * from bloodtype ";
   $hsl = $conn->query($cmd_sql);
   while($data=$hsl->fetch_assoc())
@@ -641,6 +656,7 @@ function opt_blood_type($conn,$id) {
 //--------------------------------------------
 function opt_sex_type($conn,$id) {
 
+  $hasil = "";
   $cmd_sql = "SELECT * from sex_type ";
   $hsl = $conn->query($cmd_sql);
   while($data=$hsl->fetch_assoc()) 
@@ -672,6 +688,7 @@ function sex_description($conn,$id) {
 //--------------------------------------------
 function opt_pangkat($conn,$id) {
 
+  $hasil = "";
   $cmd_sql = "SELECT * from pangkat ORDER by pangkat_level ";
   $hsl = $conn->query($cmd_sql);
   while($data=$hsl->fetch_assoc())
@@ -716,6 +733,7 @@ function get_code_client($conn,$id) {
 //--------------------------------------------
 function opt_jenisproject($conn,$id) {
 
+  $hasil = "";
   $cmd_sql = "SELECT * from ppm_jenis ";
   $hsl = $conn->query($cmd_sql);
   while($data=$hsl->fetch_assoc())

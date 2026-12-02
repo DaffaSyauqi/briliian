@@ -21,7 +21,17 @@ if(!isset($_SESSION['str_user_id']))
    print "<a href=\"index.php\" target=\"_parent\">Back Login</a><hr width=\"80%\"></center>\n";
    exit;
 }
+$_REQUEST += [
+  'proc' => '',
+  'filter' => '',
+  'kyw' => '',
+  'awal' => '',
+  'id' => '',
+  'asal' => '',
+];
 $proc = $_REQUEST['proc'];
+$id = $_REQUEST['id'];
+$isi = "";
 $userid=$_SESSION['str_user_id']; 
 require_once "config/db_function.php";
 require_once "include_function.php";
@@ -455,6 +465,7 @@ function opt_clientid($conn,$clientid) {
 //  FUNCTION LIST DATA
 //-------------------------------------------
 function list_data($conn,$filter,$kyw,$AWAL,$JUM) { 
+  $cmd_count = "";
   $cmd_sql = "SELECT * from stru_prodi  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
@@ -621,6 +632,7 @@ $cmd_sql ="UPDATE stru_prodi set prodi_id='$prodi_id',prodi_fakultas='$prodi_fak
 //  FUNCTION PDF FORMAT
 //-------------------------------------------
 function download_pdf($filter,$kyw,$AWAL,$JUM) { 
+    $cmd_count = "";
     require_once "circle.php"; 
 //-------------------------------------------
   $posX = "145";

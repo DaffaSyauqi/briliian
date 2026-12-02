@@ -16,7 +16,17 @@ if(!isset($_SESSION['str_user_id']))
    print "<a href=\"index.php\" target=\"_parent\">Back Login</a><hr width=\"80%\"></center>\n";
    exit;
 }
+$_REQUEST += [
+  'proc' => '',
+  'filter' => '',
+  'kyw' => '',
+  'awal' => '',
+  'id' => '',
+  'asal' => '',
+];
 $proc = $_REQUEST['proc']; 
+$id = $_REQUEST['id'];
+$isi = "";
 if ($proc != "excel" AND $proc != "pdf" AND $proc != "pdf_view") { 
 ?> 
 
@@ -266,6 +276,7 @@ function opt_clientid($conn,$clientid) {
 //  FUNCTION LIST DATA
 //-------------------------------------------
 function list_data($conn,$filter,$kyw,$AWAL,$JUM) { 
+  $cmd_count = "";
   $cmd_sql = "SELECT * from module  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
