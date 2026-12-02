@@ -27,8 +27,8 @@ if(!isset($_SESSION['str_user_id']))
    print "<center><br><hr><br>You are not authorized, Please login first<hr><br></center>";
    exit;
 }
-$proc = $_REQUEST['proc']; 
-$ppmid = $_REQUEST['ppmid'];
+$proc = $_REQUEST['proc'] ?? '';
+$ppmid = $_REQUEST['ppmid'] ?? '';
 $opr=$_SESSION['str_user_id'];
 if ($proc != "excel" AND $proc != "pdf" AND $proc != "pdf_view") { 
 ?> 
@@ -89,11 +89,11 @@ function onChange(element) {
 /* Contoh Perintah print "<script>DateInput('mail_date', true, 'YYYY/MM/DD')</script>"; */
 //Jumlah list tiap page;
 $JUM = 10;
-if ($_REQUEST['awal'] == "") { 
+if (($_REQUEST['awal'] ?? '') == "") {
    $AWAL=0; 
 } 
 else { 
-   $AWAL = $_REQUEST['awal']; 
+   $AWAL = $_REQUEST['awal'] ?? 0;
 } 
  
 
@@ -213,7 +213,7 @@ if($proc == "edit_handler") {
       $nama_anggota=$_POST['bukan_dosen'];
    }
    edit_data ($conn,$_POST['member_seqn'],$_POST['member_project'],$_POST['member_ppmid'],$_POST['member_number'],$nama_anggota,$_POST['member_code'],$_POST['member_ahli'],$_POST['member_nidn'],$_POST['member_type'],$_POST['member_status'],$_POST['member_tm'],$_POST['member_opr']);
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']."&ppmid=".$_REQUEST['member_ppmid'];  
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -273,7 +273,7 @@ if($proc == "edit") {
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\">\n"; 
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']."&ppmid=".$ppmid; 
       print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
       print "</td></tr>\n"; 
@@ -332,7 +332,7 @@ if($proc == "delete") {
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"DELETE\"> \n"; 
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']."&ppmid=".$ppmid; 
       print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
       print "</td></tr>\n"; 
@@ -350,7 +350,7 @@ if($proc == "delete_handler") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']."&ppmid=".$ppmid; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -408,7 +408,7 @@ if($proc == "viewdetail") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']."&ppmid=".$ppmid; 
       print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }   
@@ -454,11 +454,12 @@ if($proc == "excel") {
   $cmd_sql = "SELECT * from ppm_member  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
- if ($_REQUEST['filter'] != "") { 
+ $cmd_count = "";
+ if (($_REQUEST['filter'] ?? '') != "") {
     $cmd_count = " WHERE member_project ='$_REQUEST[filter]'\n"; 
     $flag_first++; 
  }  
- if ($_REQUEST['kyw'] != "") {
+ if (($_REQUEST['kyw'] ?? '') != "") {
     if($flag_first == 0) { 
      $cmd_count = " WHERE member_name LIKE '%$_REQUEST[kyw]%'  OR member_nidn LIKE '%$_REQUEST[kyw]%'";
     }
@@ -596,6 +597,7 @@ function list_data($conn,$filter,$kyw,$ppmid,$AWAL,$JUM,$ACL) {
   $cmd_sql = "SELECT * from ppm_member  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE member_project ='$filter'\n"; 
     $flag_first++; 
@@ -817,6 +819,7 @@ $pdf->SetFont('Arial','',$fontsize);
   $cmd_sql = "SELECT * from ppm_member  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE member_project ='$filter'\n"; 
     $flag_first++; 

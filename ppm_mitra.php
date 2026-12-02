@@ -27,8 +27,8 @@ if(!isset($_SESSION['str_user_id']))
    print "<center><br><hr><br>You are not authorized, Please login first<hr><br></center>";
    exit;
 }
-$proc = $_REQUEST['proc']; 
-$ppmid = $_REQUEST['ppmid'];
+$proc = $_REQUEST['proc'] ?? '';
+$ppmid = $_REQUEST['ppmid'] ?? '';
 $opr=$_SESSION['str_user_id'];
 if ($proc != "excel" AND $proc != "pdf" AND $proc != "pdf_view") { 
 ?> 
@@ -72,11 +72,11 @@ function tutupWindow(newUrl) {
 /* Contoh Perintah print "<script>DateInput('mail_date', true, 'YYYY/MM/DD')</script>"; */
 //Jumlah list tiap page;
 $JUM = 10;
-if ($_REQUEST['awal'] == "") { 
+if (($_REQUEST['awal'] ?? '') == "") {
    $AWAL=0; 
 } 
 else { 
-   $AWAL = $_REQUEST['awal']; 
+   $AWAL = $_REQUEST['awal'] ?? 0;
 } 
 
 
@@ -174,7 +174,7 @@ if($proc == "edit_handler") {
    print "<center>Updating ....<br>\n"; 
    $id = $_REQUEST['id']; 
    edit_data ($conn,$_POST['mitra_id'],$_POST['mitra_project'],$_POST['mitra_ppmid'],$_POST['mitra_name'],$_POST['mitra_ketua'],$_POST['mitra_alamat'],$_POST['mitra_kecamatan'],$_POST['mitra_kotakab'],$_POST['mitra_provinsi'],$_POST['mitra_status'],$opr,$_POST['mitra_tm']);
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']."&ppmid=".$_REQUEST['mitra_ppmid'];   
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -230,7 +230,7 @@ if($proc == "edit") {
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\">\n"; 
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       //$asal .= "?awal=".$_REQUEST['awal']; 
       $asal .= "?awal=".$_REQUEST['awal']."&ppmid=".$_REQUEST['mitra_ppmid'];  
       print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
@@ -289,7 +289,7 @@ if($proc == "delete") {
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"DELETE\"> \n"; 
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       //$asal .= "?awal=".$_REQUEST['awal']; 
       $asal .= "?awal=".$_REQUEST['awal']."&ppmid=".$_REQUEST['mitra_ppmid'];  
       print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
@@ -307,7 +307,7 @@ if($proc == "delete_handler") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -365,7 +365,7 @@ if($proc == "viewdetail") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       //$asal .= "?awal=".$_REQUEST['awal']; 
       $asal .= "?awal=".$_REQUEST['awal']."&ppmid=".$_REQUEST['mitra_ppmid']; 
       print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
@@ -412,11 +412,12 @@ if($proc == "excel") {
   $cmd_sql = "SELECT * from ppm_mitra  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
- if ($_REQUEST['filter'] != "") { 
+ $cmd_count = "";
+ if (($_REQUEST['filter'] ?? '') != "") {
     $cmd_count = " WHERE mitra_project ='$_REQUEST[filter]'\n"; 
     $flag_first++; 
  }  
- if ($_REQUEST['kyw'] != "") {
+ if (($_REQUEST['kyw'] ?? '') != "") {
     if($flag_first == 0) { 
      $cmd_count = " WHERE mitra_name LIKE '%$_REQUEST[kyw]%'  OR mitra_ketua LIKE '%$_REQUEST[kyw]%'";
     }
@@ -554,6 +555,7 @@ function list_data($conn,$filter,$kyw,$ppmid,$AWAL,$JUM,$ACL) {
   $cmd_sql = "SELECT * from ppm_mitra  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE mitra_project ='$filter'\n"; 
     $flag_first++; 
@@ -756,6 +758,7 @@ $pdf->SetFont('Arial','',$fontsize);
   $cmd_sql = "SELECT * from ppm_mitra  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE mitra_project ='$filter'\n"; 
     $flag_first++; 

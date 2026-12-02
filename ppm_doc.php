@@ -27,12 +27,12 @@ if(!isset($_SESSION['str_user_id']))
    print "<center><br><hr><br>You are not authorized, Please login first<hr><br></center>";
    exit;
 }
-$proc = $_REQUEST['proc']; 
-$proj = $_REQUEST['proj']; 
-$ppmid = $_REQUEST['ppmid']; 
+$proc = $_REQUEST['proc'] ?? '';
+$proj = $_REQUEST['proj'] ?? '';
+$ppmid = $_REQUEST['ppmid'] ?? '';
 $opr=$_SESSION['str_user_id'];
 $type_user=$_SESSION['type_user'];
-$asal=$_REQUEST['asal'];
+$asal = $_REQUEST['asal'] ?? '';
 if ($proc != "excel" AND $proc != "pdf" AND $proc != "pdf_view") { 
 ?> 
 
@@ -75,11 +75,11 @@ function tutupWindow(newUrl) {
 /* Contoh Perintah print "<script>DateInput('mail_date', true, 'YYYY/MM/DD')</script>"; */
 //Jumlah list tiap page;
 $JUM = 10;
-if ($_REQUEST['awal'] == "") { 
+if (($_REQUEST['awal'] ?? '') == "") {
    $AWAL=0; 
 } 
 else { 
-   $AWAL = $_REQUEST['awal']; 
+   $AWAL = $_REQUEST['awal'] ?? 0;
 } 
  
 
@@ -155,7 +155,7 @@ if($proc == "add") {
          print "<input type=\"hidden\" name=\"proc\" value=\"add_handler\">"; 
          print "<input type=\"hidden\" name=\"asal\" value=\"$asal\">"; 
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\">\n"; 
-         $asal = $_REQUEST['asal']; 
+         $asal = $_REQUEST['asal'] ?? '';
          print "&nbsp;<a href=\"$asal\"><input type=\"button\" name=proc1 value=\"Close\"></a>\n"; 
          print "</td></tr>\n"; 
          print "</table></form></center>\n";  
@@ -185,7 +185,7 @@ if($proc == "add_handler") {
    } 
    //-----------------
    add_data ($conn,$_POST['doc_id'],$_POST['doc_category'],$_POST['doc_pmid'],$_POST['doc_deskripsi'],$_POST['doc_tanggal'],$_POST['doc_link'],$pathfile1,$_POST['doc_verify'],$opr,$_POST['doc_tm'])   ;
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    print "<br><a href=\"$asal\"><input type=\"button\" name=proc1 value=\"Close\"></a>\n"; 
  }    
 //-------- Edit Handler -------------------------- 
@@ -222,7 +222,7 @@ if($proc == "edit_handler") {
    //-------------------------
    $id = $_REQUEST['id']; 
    edit_data ($conn,$_POST['doc_id'],$_POST['doc_category'],$_POST['doc_pmid'],$_POST['doc_deskripsi'],$_POST['doc_tanggal'],$_POST['doc_link'],$pathfile1,$_POST['doc_verify'],$opr,$_POST['doc_tm']);
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal".$_REQUEST['awal'];  
    print "<a href=\"$asal\">";
    print "<br><input type=\"button\" name=proc1 value=\"Close\" >\n";
@@ -290,7 +290,7 @@ if($proc == "edit") {
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\">\n"; 
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<a href=\"$asal\">";
       print "<input type=\"button\" name=proc1 value=\"Cancel\" >\n";
@@ -343,7 +343,7 @@ if($proc == "delete") {
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"DELETE\"> \n"; 
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
          print "</td></tr>\n"; 
@@ -360,7 +360,7 @@ if($proc == "delete_handler") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -411,7 +411,7 @@ if($proc == "viewdetail") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }   
@@ -457,11 +457,12 @@ if($proc == "excel") {
   $cmd_sql = "SELECT * from ppm_doc  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
- if ($_REQUEST['filter'] != "") { 
+ $cmd_count = "";
+ if (($_REQUEST['filter'] ?? '') != "") {
     $cmd_count = " WHERE doc_category ='$_REQUEST[filter]'\n"; 
     $flag_first++; 
  }  
- if ($_REQUEST['kyw'] != "") {
+ if (($_REQUEST['kyw'] ?? '') != "") {
     if($flag_first == 0) { 
      $cmd_count = " WHERE doc_pmid LIKE '%$_REQUEST[kyw]%'  OR doc_link LIKE '%$_REQUEST[kyw]%'";
     }
@@ -589,6 +590,7 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM,$ACL) {
   $cmd_sql = "SELECT * from ppm_doc  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE doc_category ='$filter'\n"; 
     $flag_first++; 
@@ -816,6 +818,7 @@ $pdf->SetFont('Arial','',$fontsize);
   $cmd_sql = "SELECT * from ppm_doc  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE doc_category ='$filter'\n"; 
     $flag_first++; 
