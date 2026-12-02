@@ -50,7 +50,7 @@ function get_module_option($conn,$gname) {
   while($data=$hasil->fetch_assoc())  
   { 
      $result .= "<option value=\"$data[module_code]\" ";
-     if($gname == $data[module_code] ) $result = " SELECTED ";
+     if($gname == $data['module_code'] ) $result = " SELECTED ";
      $result .= ">$data[module_name] </option> \n";  
       
   }
@@ -139,7 +139,7 @@ function get_client_name($conn,$id) {
   $hasil = $conn->query($cmd_sql); 
   while($data=$hasil->fetch_assoc())   
   { 
-     $hasil = $data[client_name];  
+     $hasil = $data['client_name'];  
       
   }
   return $hasil;
@@ -183,7 +183,7 @@ function get_contact_name($conn,$id) {
   $hasil = $conn->query($cmd_sql); 
   while($data=$hasil->fetch_assoc())  
   { 
-     $hasil = $data[contact_name];  
+     $hasil = $data['contact_name'];  
       
   }
   return $hasil;
@@ -197,7 +197,7 @@ function get_project_name($conn,$id) {
   $hasil = $conn->query($cmd_sql); 
   while($data=$hasil->fetch_assoc())  
   { 
-     $rtn = $data[project_title];  
+     $rtn = $data['project_title'];  
       
   }
   return $rtn;
