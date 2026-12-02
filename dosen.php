@@ -260,7 +260,7 @@ if($proc == "edit_handler") {
            print "<center><br>Nama File:  $pathfile</font><br>\n";
    }
    else {
-      $pathfile = $_POST[dosen_photo2];
+      $pathfile = $_POST['dosen_photo2'];
    } 
    edit_data ($conn,$_POST['dosen_id'],$_POST['dosen_prodi'],$_POST['dosen_name'],$_POST['dosen_title_depan'],$_POST['dosen_title'],$pathfile,$_POST['dosen_jabatan'],$_POST['dosen_NIDN'],$_POST['dosen_NIK'],$_POST['dosen_expertise'],$_POST['dosen_celular'],$_POST['dosen_alamat'],$_POST['dosen_email'],$_POST['dosen_tm'],$userid,$_POST['dosen_status']);
    $asal = $_REQUEST['asal']; 
@@ -279,48 +279,48 @@ if($proc == "edit") {
          print "<center><font size=4 face=\"arial\"><b> Edit Profile Dosen </b></font><br><br>\n";   
          print "<form action=\"$_SERVER[PHP_SELF]\" method=\"post\" ENCTYPE=\"multipart/form-data\">\n";   
          print "<table border=1 style=\"border-collapse:collapse\" cellpadding=3>\n";   
-         $isi = $data[dosen_id]; 
+         $isi = $data['dosen_id']; 
          //print "<tr><td><font face=\"arial\" size=2 ><b>ID</b></font></td><td bgcolor=\"#ffffc6\">";
          print "<input type=\"hidden\" name=\"dosen_id\" value=\"$data[dosen_id]\" READONLY></td></tr>\n"; 
-         $prodi = opt_prodi($conn,$data[dosen_prodi]);
+         $prodi = opt_prodi($conn,$data['dosen_prodi']);
          print "<tr><td><font face=\"arial\" size=2 ><b>Program Studi</b></font></td><td bgcolor=\"#ffffc6\">";
          print "<select name=\"dosen_prodi\" >$prodi</select></td></tr>\n"; 
- $isi = $data[dosen_name]; 
+ $isi = $data['dosen_name']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Nama Dosen</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_name\" value=\"$isi\" ></td></tr>\n"; 
-          $isi = $data[dosen_title_depan]; 
+          $isi = $data['dosen_title_depan']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Gelar Akademik [depan]</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_title_depan\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_title]; 
+ $isi = $data['dosen_title']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Gelar Akademik [belakang]</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_title\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data[dosen_photo]; 
+         $isi = $data['dosen_photo']; 
          print "<tr><td valign=\"TOP\"><font face=\"arial\" size=2 ><b>Foto</b></font><br>";
          print "<input type=\"hidden\" name=\"dosen_photo2\" value=\"$isi\" ><font face=\"arial\" size=2 > <img src=\"$isi\" width=\"70\">\n"; 
          print "</td><td bgcolor=\"#ffffc6\" valign=\"TOP\">";
          print "<font face=\"arial\" size=2 >Ganti Foto </font>";
          print "<div  id=\"image-holder\"></div>";
          print "<input type=\"FILE\" name=\"dosen_photo\" id=\"dosen_photo\"></font></td></tr>\n"; 
- $isi = $data[dosen_jabatan]; 
-         $pangkat=opt_pangkat($conn,$data[dosen_jabatan]);
+ $isi = $data['dosen_jabatan']; 
+         $pangkat=opt_pangkat($conn,$data['dosen_jabatan']);
          print "<tr><td><font face=\"arial\" size=2 ><b>Jabatan</b></font></td><td bgcolor=\"#ffffc6\">";
          print "<select name=\"dosen_jabatan\"  >$pangkat</select></td></tr>\n"; 
- $isi = $data[dosen_NIDN]; 
+ $isi = $data['dosen_NIDN']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>NIDN</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_NIDN\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data[dosen_NIK]; 
+         $isi = $data['dosen_NIK']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>NIK</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_NIK\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data[dosen_expertise]; 
+         $isi = $data['dosen_expertise']; 
          print "<tr><td valign=\"TOP\"><font face=\"arial\" size=2 ><b>Expertise/Kompetensi</b></font></td><td bgcolor=\"#ffffc6\">";
          print "<textarea name=\"dosen_expertise\" rows=5 cols=40>$isi</textarea></td></tr>\n"; 
-         $isi = $data[dosen_celular]; 
+         $isi = $data['dosen_celular']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Telepon</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_celular\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data[dosen_email]; 
+         $isi = $data['dosen_email']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Email</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_email\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data[dosen_alamat]; 
+         $isi = $data['dosen_alamat']; 
          print "<tr><td valign=\"TOP\"><font face=\"arial\" size=2 ><b>Alamat</b></font></td><td bgcolor=\"#ffffc6\">";
          print "<textarea name=\"dosen_alamat\" cols=\"40\" rows=\"3\" >$isi</textarea> </td></tr>\n"; 
-         $isi = $data[dosen_tm]; 
+         $isi = $data['dosen_tm']; 
          //print "<tr><td><font face=\"arial\" size=2 ><b>dosen_tm</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_tm\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data[dosen_opr]; 
+         $isi = $data['dosen_opr']; 
          //print "<tr><td><font face=\"arial\" size=2 ><b>dosen_opr</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_opr\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data[dosen_status]; 
+         $isi = $data['dosen_status']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Status</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_status\" value=\"$isi\" ></td></tr>\n"; 
          print "<input type=\"hidden\" name=\"proc\" value=\"edit_handler\">"; 
          print "<input type=\"hidden\" name=\"id\" value=\"$id\">"; 
@@ -344,33 +344,33 @@ if($proc == "delete") {
          print "<center><font size=4 face=\"arial\"><b> Delete This Item !</blink>, Are you sure? </b></b></font><br><br>\n";   
          print "<form action=\"$_SERVER[PHP_SELF]\" method=\"post\">\n";   
          print "<table border=1 style=\"border-collapse:collapse\" cellpadding=3>\n";   
- $isi = $data[dosen_id]; 
+ $isi = $data['dosen_id']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_id</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_id\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_prodi]; 
+ $isi = $data['dosen_prodi']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_prodi</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_prodi\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_name]; 
+ $isi = $data['dosen_name']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_name</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_name\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_title]; 
+ $isi = $data['dosen_title']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_title</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_title\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_photo]; 
+ $isi = $data['dosen_photo']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_photo</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_photo\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_jabatan]; 
+ $isi = $data['dosen_jabatan']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_jabatan</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_jabatan\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_NIDN]; 
+ $isi = $data['dosen_NIDN']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_NIDN</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_NIDN\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_NIK]; 
+ $isi = $data['dosen_NIK']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_NIK</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_NIK\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_expertise]; 
+ $isi = $data['dosen_expertise']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_expertise</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_expertise\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_celular]; 
+ $isi = $data['dosen_celular']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_celular</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_celular\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_alamat]; 
+ $isi = $data['dosen_alamat']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_alamat</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_alamat\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_tm]; 
+ $isi = $data['dosen_tm']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_tm</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_tm\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_opr]; 
+ $isi = $data['dosen_opr']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_opr</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_opr\" value=\"$isi\" ></td></tr>\n"; 
- $isi = $data[dosen_status]; 
+ $isi = $data['dosen_status']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>dosen_status</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_status\" value=\"$isi\" ></td></tr>\n"; 
          print "<input type=\"hidden\" name=\"proc\" value=\"delete_handler\">"; 
          print "<input type=\"hidden\" name=\"id\" value=\"$id\">"; 
@@ -421,51 +421,51 @@ if($proc == "viewdetail") {
          print "<center><font size=4 face=\"arial\"><b> View Dosen Detail </b></font><br><br>\n";   
          print "<form action=\"\" method=\"post\">\n";   
          print "<table border=1 style=\"border-collapse:collapse\" cellpadding=3>\n";   
-         $isi = $data[dosen_id]; 
+         $isi = $data['dosen_id']; 
          //print "<tr><td><font face=\"arial\" size=2 ><b>dosen_id</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_id\" value=\"$isi\" readonly></td></tr>\n"; 
-         $isi = $data[dosen_prodi]; 
-         $nama_prodi=prodi_name($conn,$data[dosen_prodi]); 
+         $isi = $data['dosen_prodi']; 
+         $nama_prodi=prodi_name($conn,$data['dosen_prodi']); 
          print "<tr><td><font face=\"arial\" size=2 ><b>Program Studi</b></font></td>";
          print "<td bgcolor=\"#ffffc6\"><font face=\"courier\" size=3 > $nama_prodi</font></td></tr>\n"; 
-         $isi = $data[dosen_name]; 
+         $isi = $data['dosen_name']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Nama Dosen</b></font></td><td bgcolor=\"#ffffc6\">";
          print "<font face=\"courier\" size=3 >$data[dosen_title_depan] $isi $data[dosen_title]</font></font></td></tr>\n"; 
          //$isi = $data[dosen_title]; 
          //print "<tr><td><font face=\"arial\" size=2 ><b>Gelar</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"dosen_title\" value=\"$isi\" readonly></td></tr>\n"; 
-         $isi = $data[dosen_photo]; 
-         if($data[dosen_photo] == "") {
+         $isi = $data['dosen_photo']; 
+         if($data['dosen_photo'] == "") {
             $photo = "photo_dosen/photo_not_available.png";
          } else {
-            $photo = $data[dosen_photo];
+            $photo = $data['dosen_photo'];
          }
          print "<tr><td valign=\"TOP\"><font face=\"arial\" size=2 ><b>Photo</b></font></td><td bgcolor=\"#ffffc6\">";
          print "<img src=\"$photo\" width=\"200\"></td></tr>\n"; 
-         $isi = $data[dosen_jabatan]; 
-         $nama_pangkat=pangkat_name($conn,$data[dosen_jabatan]);
+         $isi = $data['dosen_jabatan']; 
+         $nama_pangkat=pangkat_name($conn,$data['dosen_jabatan']);
          print "<tr><td><font face=\"arial\" size=2 ><b>Jabatan</b></font></td><td bgcolor=\"#ffffc6\">";
          print "<font face=\"courier\" size=3 >$nama_pangkat</font></td></tr>\n"; 
-         $isi = $data[dosen_NIDN]; 
+         $isi = $data['dosen_NIDN']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>NIDN</b></font></td>";
          print "<td bgcolor=\"#ffffc6\"><font face=\"courier\" size=3 >$isi</font></td></tr>\n"; 
-         $isi = $data[dosen_NIK]; 
+         $isi = $data['dosen_NIK']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>NIK</b></font></td><td bgcolor=\"#ffffc6\"><font face=\"courier\" size=3 >$isi</font></td></tr>\n"; 
-         $isi = $data[dosen_expertise]; 
+         $isi = $data['dosen_expertise']; 
          print "<tr><td valign=\"TOP\"><font face=\"arial\" size=2 ><b>Expertise</b></font></td><td bgcolor=\"#ffffc6\">";
          $exp1=nl2br($isi);
          print "<font face=\"courier\" size=2 ><font face=\"courier\" size=3 >$exp1</font></font></td></tr>\n"; 
-         $isi = $data[dosen_celular]; 
+         $isi = $data['dosen_celular']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Telephone</b></font></td><td bgcolor=\"#ffffc6\"><font face=\"courier\" size=3 >$isi</font></td></tr>\n"; 
-         $isi = $data[dosen_alamat]; 
+         $isi = $data['dosen_alamat']; 
          $al = nl2br($isi);
          print "<tr><td valign=\"TOP\"><font face=\"arial\" size=2 ><b>Alamat</b></font></td><td bgcolor=\"#ffffc6\">";
          print "<font face=\"courier\" size=3 >$al</font></td></tr>\n"; 
-          $isi = $data[dosen_email]; 
+          $isi = $data['dosen_email']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Email</b></font></td><td bgcolor=\"#ffffc6\"><font face=\"courier\" size=3 >$isi</font></td></tr>\n"; 
-         $isi = $data[dosen_tm]; 
+         $isi = $data['dosen_tm']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Last Update</b></font></td><td bgcolor=\"#ffffc6\"><font face=\"courier\" size=3 >$isi</font></td></tr>\n"; 
-         $isi = $data[dosen_opr]; 
+         $isi = $data['dosen_opr']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Opr</b></font></td><td bgcolor=\"#ffffc6\"><font face=\"courier\" size=3 >$isi</font></td></tr>\n"; 
-         $isi = $data[dosen_status]; 
+         $isi = $data['dosen_status']; 
          print "<tr><td><font face=\"arial\" size=2 ><b>Status</b></font></td><td bgcolor=\"#ffffc6\"><font face=\"courier\" size=3 >$isi</font></td></tr>\n"; 
          print "<input type=\"hidden\" name=\"proc\" value=\"edit_handler\">"; 
      // print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\"></td></tr>\n"; 
@@ -479,7 +479,7 @@ if($proc == "viewdetail") {
 //-------- Download in PDF Format -------------------------- 
 if($proc == "pdf") { 
     /** Error reporting */
-  $hsl_list=download_pdf($_REQUEST[filter],$_REQUEST[kyw],$AWAL,$JUM); 
+  $hsl_list=download_pdf($_REQUEST['filter'],$_REQUEST['kyw'],$AWAL,$JUM); 
  }   
 //-------- Download in Excel Format -------------------------- 
 if($proc == "excel") { 
@@ -594,7 +594,7 @@ if($proc == "excel") {
        $objPHPExcel->setActiveSheetIndex(0)->setCellValue("$CELL","$data[dosen_title]");
        $CELL = "F"."$i"; 
        $objPHPExcel->setActiveSheetIndex(0)->setCellValue("$CELL","$data[dosen_photo]");
-       $nama_pangkat = pangkat_name($conn,$data[dosen_jabatan]);
+       $nama_pangkat = pangkat_name($conn,$data['dosen_jabatan']);
        $CELL = "G"."$i"; 
        $objPHPExcel->setActiveSheetIndex(0)->setCellValue("$CELL","$nama_pangkat");
        $CELL = "H"."$i"; 
@@ -922,7 +922,7 @@ function statistik_dosen($conn,$filter,$kyw,$AWAL,$JUM) {
    $hasil = $conn->query($cmd_sql_count);   
    while($data=$hasil->fetch_assoc()) 
    { 
-     $max= $data[tot];
+     $max= $data['tot'];
    } 
    $cmd_sql .= " ORDER BY dosen_prodi,dosen_name LIMIT $AWAL,$JUM"; 
    $hasil = $conn->query($cmd_sql);
@@ -933,7 +933,7 @@ function statistik_dosen($conn,$filter,$kyw,$AWAL,$JUM) {
    print "<form action=\"$_SERVER[PHP_SELF]\" method=\"POST\">\n"; 
    print "<input type=\"hidden\" name=\"proc\" value=\"$_REQUEST[proc]\">  \n"; 
    print "<font size=3 face=\"arial\">Keyword &nbsp;<input type=\"text\" name=\"kyw\" size=10>&nbsp;&nbsp;&nbsp;"; 
-   $opt = opt_clientid($conn,$_REQUEST[filter]); 
+   $opt = opt_clientid($conn,$_REQUEST['filter']); 
    print "<select name=\"filter\">$opt</select>\n ";  
    print "<input type=\"submit\" name=\"qry\" value=\"Search\"> \n"; 
    print "</form>\n"; 
@@ -1160,7 +1160,7 @@ $pdf->SetFont('Arial','',$fontsize);
        $pdf->Line($xawal+$xr,$yr-$wi,$xawal+$xr,$yr+$wi); 
        $xr=150;  
        $pdf->SetXY($xawal+$xr,$yr);
-       $nama_pangkat = pangkat_name($data[dosen_jabatan]);
+       $nama_pangkat = pangkat_name($data['dosen_jabatan']);
        $pdf->Cell(0,1,"$nama_pangkat",0,1,"L"); 
        $pdf->Line($xawal+$xr,$yr-$wi,$xawal+$xr,$yr+$wi); 
        $xr=175;  

@@ -300,7 +300,7 @@ if($proc == "viewdetail") {
 //-------- Download in PDF Format -------------------------- 
 if($proc == "pdf") { 
     /** Error reporting */
-  $hsl_list=download_pdf($_REQUEST[filter],$_REQUEST[kyw],$AWAL,$JUM); 
+  $hsl_list=download_pdf($_REQUEST['filter'],$_REQUEST['kyw'],$AWAL,$JUM); 
  }   
 //-------- Download in Excel Format -------------------------- 
 if($proc == "excel") { 

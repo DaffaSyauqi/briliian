@@ -100,7 +100,7 @@ print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindo
 //-------- Add Handler -------------------------- 
 if($proc == "add_handler") { 
    print "Saving ....<br>\n"; 
-   add_data ($conn,$_POST['module_id'],$_POST['module_code'],$_POST['module_name'],$_POST['module_desc'],$_POST['module_program'],$_POST[module_tm],$_POST['module_status'],$_POST['module_opr'])   ;
+   add_data ($conn,$_POST['module_id'],$_POST['module_code'],$_POST['module_name'],$_POST['module_desc'],$_POST['module_program'],$_POST['module_tm'],$_POST['module_status'],$_POST['module_opr'])   ;
    $asal = $_REQUEST['asal']; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
