@@ -1,9 +1,9 @@
 <?php
  session_start();
 
- $userid= $_SESSION['str_user_id'];        
- $type_user=$_SESSION['type_user'];
- $nama=$_SESSION['nama_agent'];
+ $userid= $_SESSION['str_user_id'] ?? '';
+ $type_user=$_SESSION['type_user'] ?? '';
+ $nama=$_SESSION['nama_agent'] ?? '';
 ?>
 <!doctype html>
 <html lang=''>
@@ -51,7 +51,7 @@ $module_name="menu_atas";
 echo "<img src='images/$logo_app' height='60'></TD>";
 echo "<TD><font face='arial' size='5' color='white'>$nama_app<br></font><font face='arial' size='2' color='white'>$desc_app</font></td>"; 
 // echo "<TD align='RIGHT'><img src='images/$logo_company' height='60'>&nbsp;<br>"; 
-$mnatas = $_REQUEST['mnatas'];
+ $mnatas = $_REQUEST['mnatas'] ?? '';
 ?>
 </td></tr>
 </table>

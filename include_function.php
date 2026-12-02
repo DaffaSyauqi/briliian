@@ -1151,5 +1151,4 @@ function opt_laporan($sts) {
     
    return $arti;                                                               
 }
-?>
 

@@ -1,11 +1,11 @@
 <?php
   session_start();
-  $masuk1 = $_POST['masuk1'];
-  $userpass = $_POST['userpass'];
-  $userid = $_POST['userid'];
-  $eventid = $_POST['eventid'];
-  $place2 = $_REQUEST['place2'];
-  $mnatas = $_REQUEST['mnid'];
+  $masuk1 = $_POST['masuk1'] ?? '';
+  $userpass = $_POST['userpass'] ?? '';
+  $userid = $_POST['userid'] ?? '';
+  $eventid = $_POST['eventid'] ?? '';
+  $place2 = $_REQUEST['place2'] ?? '';
+  $mnatas = $_REQUEST['mnid'] ?? '';
  
   $desc = "Main menu";
 
@@ -62,7 +62,7 @@
       $_SESSION['place2'] = $place2;
       //print "<h1>$place2</H1>";
     }
-  if(!$_SESSION['str_user_id'])
+  if(empty($_SESSION['str_user_id']))
   {
      
     if ($masuk1 == "Login")
@@ -161,7 +161,7 @@
            print " <iframe class=\"mainContent\" name=\"mainContent\" src=\"$prog_page\" style='border: none;'></iframe>\n";
            //print " <iframe class=\"footer\" src=\"menu_footer.php\" style='border: none;'></iframe>\n";
            //----------------------------
-           $site = $_SERVER[PHP_SELF];
+           $site = $_SERVER['PHP_SELF'] ?? '';
            $reqdata ="Login";
            $note = "ready";
            $name = "Menu Utama";
@@ -264,7 +264,8 @@ function login_form($version)
     print "<table border=2 bgcolor=\"#00ffff\" bordercolor=\"#cc66ff\" cellpadding=6 bordercolordark=\"#002994\" ";
     print "><tr><td>\n";
     print "<table cellpadding=3 >\n";
-    print "<form action =\"$_SERVER[PHP_SELF]\" method=\"post\" name=\"log\">\n";
+    $action = htmlspecialchars($_SERVER['PHP_SELF'] ?? '', ENT_QUOTES, 'UTF-8');
+    print "<form action =\"$action\" method=\"post\" name=\"log\">\n";
     print "<tr><td><font size=3  face=\"arial\">User ID</font></td><td><input type=\"text\" name=\"userid\"></td></tr>\n";
     print "<tr><td><font size=3  face=\"arial\">Password</font></td><td><input type=\"password\" name=\"userpass\" ></td></tr>\n";
    
