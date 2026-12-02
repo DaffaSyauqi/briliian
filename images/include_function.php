@@ -589,6 +589,15 @@ function dosen_name($conn,$id) {
   }
   return $hasil;
 }
+function jumlah_bimbingan_dosen($conn,$dosen_id) {
+  return 0;
+}
+function therapist_name($conn,$id) {
+  return dosen_name($conn,$id);
+}
+function therapist_type($conn,$id) {
+  return "";
+}
 //--------------------------------------------
 // dosen atrribute (pangkat, status, expertise)
 //--------------------------------------------
