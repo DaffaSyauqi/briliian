@@ -1,15 +1,15 @@
 <?php
+  session_start();
   $desc = "About Program";
 
   require_once "config/db_function.php";
   require_once "include_function.php";
-  session_start();
   $conn=db_function();
   $version=get_application_version($conn);
   $judulprg=get_application_name($conn); 
   $logo=get_application_logo($conn);
-  // $app_desc=get_application_description($conn);
-  // $comp_name=get_company_name($conn);
+  $app_desc=get_application_description($conn);
+  $comp_name=get_company_name($conn);
   $comp_logo=get_company_logo($conn); 
   $desc_application = "<p text-align=\"justify\">Aplikasi ini adalah bagian dari Sistem Informasi yang dikelola oleh\nLembaga Penelitian dan Pengabdian kepada Masyarakat\nUniversitas Sangga Buana. Lebih tepatnya kita sebut Neo-SIHIBER\n(Sistem Informasi Hibah Bersaing). Modul tersedia pada version $version ini adalah\nmodul pengelolaan proposal penelitian dan pengabdian kepada masyarakat.</p>";
   $desapp = nl2br($desc_application);
