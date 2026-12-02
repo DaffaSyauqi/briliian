@@ -27,8 +27,8 @@ if(!isset($_SESSION['str_user_id']))
    print "<center><br><hr><br>You are not authorized, Please login first<hr><br></center>";
    exit;
 }
-$proc = $_REQUEST['proc']; 
-$ppmid = $_REQUEST['ppmid'];
+$proc = $_REQUEST['proc'] ?? '';
+$ppmid = $_REQUEST['ppmid'] ?? '';
 $opr=$_SESSION['str_user_id'];
 $type_user=$_SESSION['type_user'];
 if ($proc != "excel" AND $proc != "pdf" AND $proc != "pdf_view") { 
@@ -95,11 +95,11 @@ function tutupWindow(newUrl) {
 /* Contoh Perintah print "<script>DateInput('mail_date', true, 'YYYY/MM/DD')</script>"; */
 //Jumlah list tiap page;
 $JUM = 10;
-if ($_REQUEST['awal'] == "") { 
+if (($_REQUEST['awal'] ?? '') == "") {
    $AWAL=0; 
 } 
 else { 
-   $AWAL = $_REQUEST['awal']; 
+   $AWAL = $_REQUEST['awal'] ?? 0;
 } 
 
 // ------------------------------------------------------------------------------------------------------ 
@@ -170,7 +170,7 @@ if($proc == "add") {
          //print "<tr><td><font face=\"arial\" size=2 ><b>review_opr</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"review_opr\" value=\"$isi\" ></td></tr>\n"; 
          print "<input type=\"hidden\" name=\"proc\" value=\"add_handler\">"; 
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\">\n"; 
-         $asal = $_REQUEST['asal']; 
+         $asal = $_REQUEST['asal'] ?? '';
          print "<a href=\"ppm_review.php\"><input type=\"button\" name=proc1 value=\"Cancel\"></a>\n"; 
          print "</td></tr>\n"; 
          print "</table></form></center>\n";  
@@ -180,7 +180,7 @@ if($proc == "add_handler") {
    print "<center>Saving ....<br>\n"; 
    $nama_dosen=dosen_name($conn,$_POST['review_dosenid']);
    add_data ($conn,$_POST['review_id'],$_POST['review_ppmcode'],$_POST['review_dosenid'],$nama_dosen,$_POST['review_notes'],$_POST['review_result'],$_POST['review_tm'],$_POST['review_nilai'],$_POST['review_status'],$opr)   ;
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    print "<br><a href=\"ppm_review.php\"><input type=\"button\" name=proc1 value=\"Close\"></a>\n"; 
  }    
 //-------- Edit Handler -------------------------- 
@@ -189,7 +189,7 @@ if($proc == "edit_handler") {
    $id = $_REQUEST['id']; 
    $nama_dosen=dosen_name($conn,$_POST['review_dosenid']);
    edit_data ($conn,$_POST['review_id'],$_POST['review_ppmcode'],$_POST['review_dosenid'],$nama_dosen,$_POST['review_notes'],$_POST['review_result'],$_POST['review_tm'],$_POST['review_nilai'],$_POST['review_status'],$opr);
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal".$_REQUEST['awal'];  
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -243,7 +243,7 @@ if($proc == "edit") {
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\">\n"; 
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
          print "</td></tr>\n"; 
@@ -303,7 +303,7 @@ if($proc == "end") {
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\">\n"; 
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
          print "</td></tr>\n"; 
@@ -334,7 +334,7 @@ if($proc == "end_handler") {
        print "Fail ! $cmd_sql<br>";  
        print "<img src=\"images/stop48.png\" width=\"100\" height=\"100\"><br>"; 
    } 
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  } 
@@ -383,7 +383,7 @@ if($proc == "delete") {
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"DELETE\"> \n"; 
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
          print "</td></tr>\n"; 
@@ -402,7 +402,7 @@ if($proc == "delete_handler") {
        print "Fail ! $cmd_sql<br>";
        print "<img src=\"images/stop48.png\" width=\"100\" height=\"100\"><br>";   
    } 
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -454,7 +454,7 @@ if($proc == "viewdetail") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }   
@@ -500,11 +500,12 @@ if($proc == "excel") {
   $cmd_sql = "SELECT * from ppm_review  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
- if ($_REQUEST['filter'] != "") { 
+ $cmd_count = "";
+ if (($_REQUEST['filter'] ?? '') != "") {
     $cmd_count = " WHERE review_ppmcode ='$_REQUEST[filter]'\n"; 
     $flag_first++; 
  }  
- if ($_REQUEST['kyw'] != "") {
+ if (($_REQUEST['kyw'] ?? '') != "") {
     if($flag_first == 0) { 
      $cmd_count = " WHERE review_dosenname LIKE '%$_REQUEST[kyw]%'  OR review_notes LIKE '%$_REQUEST[kyw]%'";
     }
@@ -634,6 +635,7 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM,$ACL) {
   $cmd_sql = "SELECT * from ppm_review  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE review_ppmcode ='$filter'\n"; 
     $flag_first++; 
@@ -860,6 +862,7 @@ $pdf->SetFont('Arial','',$fontsize);
   $cmd_sql = "SELECT * from ppm_review  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE review_ppmcode ='$filter'\n"; 
     $flag_first++; 

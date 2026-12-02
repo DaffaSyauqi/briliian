@@ -24,14 +24,14 @@ if(!isset($_SESSION['str_user_id']))
    exit;
 }
   
-  $proc = $_REQUEST['proc']; 
+  $proc = $_REQUEST['proc'] ?? '';
   $userid= $_SESSION['str_user_id']; 
   $type_user=$_SESSION['type_user'];
   require_once "config/db_function.php";
   require_once "include_function.php";
 
   $conn=db_function();
-  $proc = $_REQUEST['proc']; 
+  $proc = $_REQUEST['proc'] ?? '';
   $tid = $_REQUEST['tid'] ?? '';
   list($add,$edit,$delete,$view,$report)=explode(";",get_access_module($conn,$module_name,$type_user));
   //print "$add,$edit,$delete,$view,$report";
@@ -76,11 +76,11 @@ function tutupWindow(newUrl) {
 /* Contoh Perintah print "<script>DateInput('mail_date', true, 'YYYY/MM/DD')</script>"; */
 //Jumlah list tiap page;
 $JUM = 10;
-if ($_REQUEST['awal'] == "") { 
+if (($_REQUEST['awal'] ?? '') == "") {
    $AWAL=0; 
 } 
 else { 
-   $AWAL = $_REQUEST['awal']; 
+   $AWAL = $_REQUEST['awal'] ?? 0;
 } 
 
 
@@ -125,7 +125,7 @@ if($proc == "add") {
          print "<input type=\"hidden\" name=\"proc\" value=\"add_handler\">"; 
          print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\"></td></tr>\n"; 
          print "</table></form></center>\n";  
-         $asal = $_REQUEST['asal']; 
+         $asal = $_REQUEST['asal'] ?? '';
          print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- Add Handler -------------------------- 
@@ -136,7 +136,7 @@ if($proc == "add_handler") {
      $sourceid = "0";
    }
    add_data ($conn,$_POST['user_num'],$_POST['user_group'],$_POST['userid'],$_POST['user_source'],$sourceid,$_POST['user_password'],$_POST['user_type'],$_POST['user_name'],$_POST['user_opr'],$_POST['user_tm'],$_POST['user_status'],$_POST['user_prodi'])   ;
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
     
    if( $_REQUEST['id_proc']== "view_add_form") {
      print "<br><a href=\"$_SERVER[PHP_SELF]?proc=view_add_form&tid=$_POST[user_source_id]\">Back</a>\n";
@@ -151,7 +151,7 @@ if($proc == "edit_handler") {
    print "Updating ....<br>\n"; 
    $id = $_REQUEST['id']; 
    edit_data ($conn,$_POST['user_num'],$_POST['user_group'],$_POST['userid'],$_POST['user_source'],$_POST['user_source_id'],$_POST['user_password'],$_POST['user_type'],$_POST['user_name'],$_POST['user_opr'],$_POST['user_tm'],$_POST['user_status']);
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal".$_REQUEST['awal'];  
    if( $_REQUEST['id_proc']== "view_add_form") {
      print "<br><a href=\"$_SERVER[PHP_SELF]?proc=view_add_form&tid=$_POST[user_source_id]\">Back</a>\n";
@@ -200,7 +200,7 @@ if($proc == "edit") {
          print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'></center>\n"; 
  }    
@@ -208,7 +208,7 @@ if($proc == "edit") {
 if($proc == "change_pasword") { 
      $id = $_REQUEST['id']; 
      $src = $_REQUEST['src'];
-     $asal = $_REQUEST['asal'];
+     $asal = $_REQUEST['asal'] ?? '';
      $filter = $_REQUEST['filter'];
      print "<center><font size=4 face=\"arial\"><b> Change Password </b></font><br><br>\n"; 
      print "<br><img src=\"images/lock_key_icon.png\"width=\"100\" ><br>"; 
@@ -253,7 +253,7 @@ if($proc == "change_pasword") {
 //-------- change Password Handler -------------------------- 
 if($proc == "change_process") { 
    print "<center>";
-   $asal = $_REQUEST['asal'];
+   $asal = $_REQUEST['asal'] ?? '';
    $filter = $_REQUEST['filter'];
    print "Change Password ....<br>\n"; 
    $id = $_REQUEST['id']; 
@@ -265,7 +265,7 @@ if($proc == "change_process") {
      print "<br><img src=\"images/stop48.png\" ><br>"; 
      print "<br>Both password entry not the same <br>";
    }
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']."&filter=$filter";  
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n";
     
@@ -310,7 +310,7 @@ if($proc == "delete") {
          print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -327,7 +327,7 @@ if($proc == "delete_handler") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -428,7 +428,7 @@ if($proc == "view_add_form") {
      // print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\"></td></tr>\n"; 
         
   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<input type=\"hidden\" name=\"id_proc\" value=\"$proc\">"; 
          if ($new == "Update") {
@@ -489,7 +489,7 @@ if($proc == "viewdetail") {
       print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'></center>\n"; 
  }   
@@ -530,11 +530,12 @@ if($proc == "excel") {
   $cmd_sql = "SELECT * from user  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
- if ($_REQUEST['filter'] != "") { 
+ $cmd_count = "";
+ if (($_REQUEST['filter'] ?? '') != "") {
     $cmd_count = " WHERE user_group ='$_REQUEST[filter]'\n"; 
     $flag_first++; 
  }  
- if ($_REQUEST['kyw'] != "") {
+ if (($_REQUEST['kyw'] ?? '') != "") {
     if($flag_first == 0) { 
      $cmd_count = " WHERE user_name LIKE '%$_REQUEST[kyw]%'  OR user_type LIKE '%$_REQUEST[kyw]%'";
     }
@@ -676,6 +677,7 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM) {
   $cmd_sql = "SELECT * from user  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE user_group ='$filter'\n"; 
     $flag_first++; 
@@ -903,6 +905,7 @@ $pdf->SetFont('Arial','',$fontsize);
   $cmd_sql = "SELECT * from user  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE user_group ='$filter'\n"; 
     $flag_first++; 

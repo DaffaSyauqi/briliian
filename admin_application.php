@@ -13,7 +13,7 @@
 //  Version :1.20
 //  Date :rgunawan@yahoo.com 
 //--------------------------------------------------------
-$proc = $_REQUEST['proc']; 
+$proc = $_REQUEST['proc'] ?? '';
 require_once "config/db_function.php";
 require_once "include_function.php";
 $conn=db_function();
@@ -59,11 +59,11 @@ function tutupWindow(newUrl) {
 /* Contoh Perintah print "<script>DateInput('mail_date', true, 'YYYY/MM/DD')</script>"; */
 //Jumlah list tiap page;
 $JUM = 10;
-if ($_REQUEST['awal'] == "") { 
+if (($_REQUEST['awal'] ?? '') == "") {
    $AWAL=0; 
 } 
 else { 
-   $AWAL = $_REQUEST['awal']; 
+   $AWAL = $_REQUEST['awal'] ?? 0;
 } 
   
 
@@ -95,14 +95,14 @@ if($proc == "add") {
       print "<input type=\"hidden\" name=\"proc\" value=\"add_handler\">"; 
       print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\"></td></tr>\n"; 
       print "</table></form></center>\n";  
-$asal = $_REQUEST['asal']; 
+$asal = $_REQUEST['asal'] ?? '';
 print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- Add Handler -------------------------- 
 if($proc == "add_handler") { 
    print "Saving ....<br>\n"; 
    add_data ($conn,$_POST['app_id'],$_POST['app_name'],$_POST['app_description'],$_POST['app_version'],$_POST['app_status'],$_POST['app_address'],$_POST['app_date'],$_POST['app_logo'],$_POST['app_moto'])   ;
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- Edit Handler -------------------------- 
@@ -111,7 +111,7 @@ if($proc == "edit_handler") {
    $id = $_REQUEST['id'];
    print "ID= $id atau $_POST[app_id] "; 
    edit_data ($conn,$id,$_POST['app_name'],$_POST['app_description'],$_POST['app_version'],$_POST['app_status'],$_POST['app_address'],$_POST['app_date'],$_POST['app_logo'],$_POST['app_moto']);
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal".$_REQUEST['awal'];  
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -150,7 +150,7 @@ if($proc == "edit") {
          print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -189,7 +189,7 @@ if($proc == "delete") {
          print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -205,7 +205,7 @@ if($proc == "delete_handler") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -249,7 +249,7 @@ if($proc == "viewdetail") {
       print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }   
@@ -290,11 +290,12 @@ if($proc == "excel") {
   $cmd_sql = "SELECT * from info_app  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
- if ($_REQUEST['filter'] != "") { 
+ $cmd_count = "";
+ if (($_REQUEST['filter'] ?? '') != "") {
     $cmd_count = " WHERE app_name ='$_REQUEST[filter]'\n"; 
     $flag_first++; 
  }  
- if ($_REQUEST['kyw'] != "") {
+ if (($_REQUEST['kyw'] ?? '') != "") {
     if($flag_first == 0) { 
      $cmd_count = " WHERE app_version LIKE '%$_REQUEST[kyw]%'  OR app_status LIKE '%$_REQUEST[kyw]%'";
     }
@@ -419,6 +420,7 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM) {
   $cmd_sql = "SELECT * from info_app  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE app_name ='$filter'\n"; 
     $flag_first++; 
@@ -593,6 +595,7 @@ $pdf->SetFont('Arial','',$fontsize);
   $cmd_sql = "SELECT * from info_app  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE app_name ='$filter'\n"; 
     $flag_first++; 

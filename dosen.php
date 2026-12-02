@@ -31,7 +31,7 @@ $_REQUEST += [
   'id' => '',
   'asal' => '',
 ];
-$proc = $_REQUEST['proc']; 
+$proc = $_REQUEST['proc'] ?? '';
 $id = $_REQUEST['id'];
 $isi = "";
 $userid=$_SESSION['str_user_id'];
@@ -149,11 +149,11 @@ $(document).ready(function() {
 /* Contoh Perintah print "<script>DateInput('mail_date', true, 'YYYY/MM/DD')</script>"; */
 //Jumlah list tiap page;
 $JUM = 50;
-if ($_REQUEST['awal'] == "") { 
+if (($_REQUEST['awal'] ?? '') == "") {
    $AWAL=0; 
 } 
 else { 
-   $AWAL = $_REQUEST['awal']; 
+   $AWAL = $_REQUEST['awal'] ?? 0;
 } 
 
 
@@ -234,7 +234,7 @@ if($proc == "add") {
          print "<br> Tidak cukup otoritas untuk melakukan proses<br>"; 
 
        }  
-       $asal = $_REQUEST['asal']; 
+       $asal = $_REQUEST['asal'] ?? '';
        print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- Add Handler -------------------------- 
@@ -251,14 +251,14 @@ if($proc == "add_handler") {
     }
        add_data ($conn,$_POST['dosen_id'],$_POST['dosen_prodi'],$_POST['dosen_name'],$_POST['dosen_title_depan'],$_POST['dosen_title'],$pathfile,$_POST['dosen_jabatan'],$_POST['dosen_NIDN'],$_POST['dosen_NIK'],$_POST['dosen_expertise'],$_POST['dosen_celular'],$_POST['dosen_alamat'],$_POST['dosen_email'],$_POST['dosen_tm'],$userid,$_POST['dosen_status'])   ;
   
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- Edit Handler -------------------------- 
 if($proc == "edit_handler") { 
    print "<center>Updating ....<br>\n"; 
    $id = $_REQUEST['id']; 
-   $asal = $_REQUEST['asal'];
+   $asal = $_REQUEST['asal'] ?? '';
    $filter = $_REQUEST['filter'];
    $ufile_name = $_FILES["dosen_photo"]["name"];  
    if ($ufile_name != "") {
@@ -273,14 +273,14 @@ if($proc == "edit_handler") {
       $pathfile = $_POST['dosen_photo2'];
    } 
    edit_data ($conn,$_POST['dosen_id'],$_POST['dosen_prodi'],$_POST['dosen_name'],$_POST['dosen_title_depan'],$_POST['dosen_title'],$pathfile,$_POST['dosen_jabatan'],$_POST['dosen_NIDN'],$_POST['dosen_NIK'],$_POST['dosen_expertise'],$_POST['dosen_celular'],$_POST['dosen_alamat'],$_POST['dosen_email'],$_POST['dosen_tm'],$userid,$_POST['dosen_status']);
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']."&filter=$filter"; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- Edit Form -------------------------- 
 if($proc == "edit") { 
      $id = $_REQUEST['id']; 
-     $asal = $_REQUEST['asal'];
+     $asal = $_REQUEST['asal'] ?? '';
      $filter = $_REQUEST['filter'];
      $cmd_sql = "SELECT * from dosen  where dosen_id ='$id' ";      
      if ($hasil = $conn->query($cmd_sql)) {   
@@ -340,7 +340,7 @@ if($proc == "edit") {
          print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']."&filter=$filter"; 
       print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'></center>\n"; 
  }    
@@ -389,7 +389,7 @@ if($proc == "delete") {
          print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<center>"; 
       print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
@@ -408,14 +408,14 @@ if($proc == "delete_handler") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- View Detail -------------------------- 
 if($proc == "viewdetail") { 
    $id = $_REQUEST['id']; 
-   $asal = $_REQUEST['asal'];
+   $asal = $_REQUEST['asal'] ?? '';
    $filter = $_REQUEST['filter'];
    $cmd_sql ="SELECT * FROM dosen   WHERE dosen_id= '$id'";
    $hasil = $conn->query($cmd_sql) ; 
@@ -482,7 +482,7 @@ if($proc == "viewdetail") {
         print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']."&filter=$filter";
       print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'></center>\n"; 
  }   
@@ -523,11 +523,12 @@ if($proc == "excel") {
   $cmd_sql = "SELECT * from dosen  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
- if ($_REQUEST['filter'] != "") { 
+ $cmd_count = "";
+ if (($_REQUEST['filter'] ?? '') != "") {
     $cmd_count = " WHERE dosen_prodi ='$_REQUEST[filter]'\n"; 
     $flag_first++; 
  }  
- if ($_REQUEST['kyw'] != "") {
+ if (($_REQUEST['kyw'] ?? '') != "") {
     if($flag_first == 0) { 
      $cmd_count = " WHERE dosen_name LIKE '%$_REQUEST[kyw]%'  OR dosen_NIDN LIKE '%$_REQUEST[kyw]%'";
     }
@@ -687,6 +688,7 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM,$ACL) {
   $cmd_sql = "SELECT * from dosen  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE dosen_prodi ='$filter'\n"; 
     $flag_first++; 
@@ -915,6 +917,7 @@ function statistik_dosen($conn,$filter,$kyw,$AWAL,$JUM) {
   $cmd_sql = "SELECT * from dosen  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE dosen_prodi ='$filter'\n"; 
     $flag_first++; 
@@ -1110,6 +1113,7 @@ $pdf->SetFont('Arial','',$fontsize);
   $cmd_sql = "SELECT * from dosen  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE dosen_prodi ='$filter'\n"; 
     $flag_first++; 

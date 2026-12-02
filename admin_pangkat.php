@@ -21,8 +21,8 @@ if(!isset($_SESSION['str_user_id']))
    print "<a href=\"index.php\" target=\"_parent\">Back Login</a><hr width=\"80%\"></center>\n";
    exit;
 }
-$proc = $_REQUEST['proc'];
-$proc = $_REQUEST['proc']; 
+$proc = $_REQUEST['proc'] ?? '';
+$proc = $_REQUEST['proc'] ?? '';
 $userid=$_SESSION['str_user_id'];
 $type_user=$_SESSION['type_user'];
 require_once "config/db_function.php";
@@ -70,11 +70,11 @@ function tutupWindow(newUrl) {
 /* Contoh Perintah print "<script>DateInput('mail_date', true, 'YYYY/MM/DD')</script>"; */
 //Jumlah list tiap page;
 $JUM = 10;
-if ($_REQUEST['awal'] == "") { 
+if (($_REQUEST['awal'] ?? '') == "") {
    $AWAL=0; 
 } 
 else { 
-   $AWAL = $_REQUEST['awal']; 
+   $AWAL = $_REQUEST['awal'] ?? 0;
 } 
  
 
@@ -104,14 +104,14 @@ if($proc == "add") {
       print "<input type=\"hidden\" name=\"proc\" value=\"add_handler\">"; 
       print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\"></td></tr>\n"; 
       print "</table></form></center>\n";  
-$asal = $_REQUEST['asal']; 
+$asal = $_REQUEST['asal'] ?? '';
 print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- Add Handler -------------------------- 
 if($proc == "add_handler") { 
    print "<center>Saving ....<br>\n"; 
    add_data ($conn,$_POST['pangkat_id'],$_POST['pangkat_name'],$_POST['pangkat_level'],$_POST['pangkat_golongan'],$userid,$_POST['pangkat_tm'],"Active")   ;
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- Edit Handler -------------------------- 
@@ -119,7 +119,7 @@ if($proc == "edit_handler") {
    print "<center>Updating ....<br>\n"; 
    $id = $_REQUEST['id']; 
    edit_data ($conn,$_POST['pangkat_id'],$_POST['pangkat_name'],$_POST['pangkat_level'],$_POST['pangkat_golongan'],$userid,$_POST['pangkat_tm'],$_POST['pangkat_status']);
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal".$_REQUEST['awal'];  
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -154,7 +154,7 @@ if($proc == "edit") {
          print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -189,7 +189,7 @@ if($proc == "delete") {
          print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -205,7 +205,7 @@ if($proc == "delete_handler") {
    else {    
       print "Fail ! $cmd_sql<br>";  
    } 
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -245,7 +245,7 @@ if($proc == "viewdetail") {
       print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }   
@@ -286,11 +286,12 @@ if($proc == "excel") {
   $cmd_sql = "SELECT * from pangkat  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
- if ($_REQUEST['filter'] != "") { 
+ $cmd_count = "";
+ if (($_REQUEST['filter'] ?? '') != "") {
     $cmd_count = " WHERE pangkat_name ='$_REQUEST[filter]'\n"; 
     $flag_first++; 
  }  
- if ($_REQUEST['kyw'] != "") {
+ if (($_REQUEST['kyw'] ?? '') != "") {
     if($flag_first == 0) { 
      $cmd_count = " WHERE pangkat_level LIKE '%$_REQUEST[kyw]%'  OR pangkat_opr LIKE '%$_REQUEST[kyw]%'";
     }
@@ -403,6 +404,7 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM) {
   $cmd_sql = "SELECT * from pangkat  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE pangkat_name ='$filter'\n"; 
     $flag_first++; 
@@ -573,6 +575,7 @@ $pdf->SetFont('Arial','',$fontsize);
   $cmd_sql = "SELECT * from pangkat  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE pangkat_name ='$filter'\n"; 
     $flag_first++; 

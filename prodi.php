@@ -29,7 +29,7 @@ $_REQUEST += [
   'id' => '',
   'asal' => '',
 ];
-$proc = $_REQUEST['proc'];
+$proc = $_REQUEST['proc'] ?? '';
 $id = $_REQUEST['id'];
 $isi = "";
 $userid=$_SESSION['str_user_id']; 
@@ -78,11 +78,11 @@ function tutupWindow(newUrl) {
 /* Contoh Perintah print "<script>DateInput('mail_date', true, 'YYYY/MM/DD')</script>"; */
 //Jumlah list tiap page;
 $JUM = 10;
-if ($_REQUEST['awal'] == "") { 
+if (($_REQUEST['awal'] ?? '') == "") {
    $AWAL=0; 
 } 
 else { 
-   $AWAL = $_REQUEST['awal']; 
+   $AWAL = $_REQUEST['awal'] ?? 0;
 } 
  
 
@@ -122,7 +122,7 @@ if($proc == "add") {
       print "<input type=\"hidden\" name=\"proc\" value=\"add_handler\">"; 
       print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\"></td></tr>\n"; 
       print "</table></form></center>\n";  
-$asal = $_REQUEST['asal']; 
+$asal = $_REQUEST['asal'] ?? '';
 print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- Add Handler -------------------------- 
@@ -138,7 +138,7 @@ if($proc == "add_handler") {
        print "<center><br>Upload Nama File:  $pathfile</font><br>\n";
    }
    add_data ($conn,$_POST['prodi_id'],$_POST['prodi_fakultas'],$_POST['prodi_name'],$_POST['prodi_desc'],$_POST['prodi_jenjang'],$_POST['prodi_ketua'],$_POST['prodi_sekretaris'],$_POST['prodi_format_surat'],$pathfile,$_POST['prodi_notes'],$_POST['prodi_tm'],$userid,"Active")   ;
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
 //-------- Edit Handler -------------------------- 
@@ -158,7 +158,7 @@ if($proc == "edit_handler") {
       $pathfile = $_POST['prodi_kop_surat'];
    } 
    edit_data ($conn,$_POST['prodi_id'],$_POST['prodi_fakultas'],$_POST['prodi_name'],$_POST['prodi_desc'],$_POST['prodi_jenjang'],$_POST['prodi_ketua'],$_POST['prodi_sekretaris'],$_POST['prodi_format_surat'],$pathfile,$_POST['prodi_notes'],$_POST['prodi_tm'],$userid,$_POST['prodi_status']);
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal".$_REQUEST['awal'];  
    print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -203,7 +203,7 @@ if($proc == "edit") {
          print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -241,7 +241,7 @@ if($proc == "delete") {
          print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'></center>\n"; 
  }    
@@ -260,7 +260,7 @@ if($proc == "delete_handler") {
       print "Fail ! $cmd_sql<br>";  
       print "<img src=\"images/delete_error.png\" width=\"100\"> <br>";
    } 
-   $asal = $_REQUEST['asal']; 
+   $asal = $_REQUEST['asal'] ?? '';
    $asal .= "?awal=".$_REQUEST['awal']; 
    print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }    
@@ -303,7 +303,7 @@ if($proc == "viewdetail") {
       print "</table></form></center>\n";  
       }   
     }   
-      $asal = $_REQUEST['asal']; 
+      $asal = $_REQUEST['asal'] ?? '';
       $asal .= "?awal=".$_REQUEST['awal']; 
       print "<center><br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
  }   
@@ -344,11 +344,12 @@ if($proc == "excel") {
   $cmd_sql = "SELECT * from stru_prodi  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
- if ($_REQUEST['filter'] != "") { 
+ $cmd_count = "";
+ if (($_REQUEST['filter'] ?? '') != "") {
     $cmd_count = " WHERE prodi_fakultas ='$_REQUEST[filter]'\n"; 
     $flag_first++; 
  }  
- if ($_REQUEST['kyw'] != "") {
+ if (($_REQUEST['kyw'] ?? '') != "") {
     if($flag_first == 0) { 
      $cmd_count = " WHERE prodi_name LIKE '%$_REQUEST[kyw]%'  OR prodi_notes LIKE '%$_REQUEST[kyw]%'";
     }
@@ -469,6 +470,7 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM) {
   $cmd_sql = "SELECT * from stru_prodi  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE prodi_fakultas ='$filter'\n"; 
     $flag_first++; 
@@ -662,6 +664,7 @@ $pdf->SetFont('Arial','',$fontsize);
   $cmd_sql = "SELECT * from prodi  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
+ $cmd_count = "";
  if ($filter != "") { 
     $cmd_count = " WHERE prodi_fakultas ='$filter'\n"; 
     $flag_first++; 
