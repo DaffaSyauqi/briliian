@@ -418,12 +418,12 @@ if($proc == "viewdetail") {
 //-------- Download in PDF Format -------------------------- 
 if($proc == "pdf") { 
     /** Error reporting */
-  $hsl_list=download_pdf($conn,$_REQUEST['filter'],$_REQUEST['kyw'],$AWAL,$JUM); 
+  $hsl_list=download_pdf($conn,($_REQUEST['filter'] ?? ''),($_REQUEST['kyw'] ?? ''),$AWAL,$JUM);
  }   
 //-------- PDF Format View-------------------------- 
 if($proc == "pdf_view") { 
     /** Error reporting */
-  $hsl_list=pdf_view($conn,$_REQUEST['id']); 
+  $hsl_list=pdf_view($conn,($_REQUEST['id'] ?? ''));
  }   
 //-------- Download in Excel Format -------------------------- 
 if($proc == "excel") { 
@@ -1014,7 +1014,10 @@ $pdf->SetFont('Arial','',$fontsize);
   $pdf->Cell(0,1,"Yth. Judul Surat",0,1,"L"); 
   $pdf-> SetXY($xawal,$yawaldoc+8);
   $pdf->Cell(0,1,"",0,1,"L"); 
-  $pdf->Image('../invoice-logo.jpg',$xawal+145,$yawaldoc-5,10,10);
+  $logo_path = __DIR__ . '/images/ypkp3.png';
+  if (file_exists($logo_path)) {
+    $pdf->Image($logo_path,$xawal+145,$yawaldoc-5,10,10);
+  }
   $pdf-> SetXY($xawal+140,$yawaldoc+7);
   $pdf->Cell(0,1,"Nama Perusahaan",0,1,"L"); 
   $pdf-> SetXY($xawal+140,$yawaldoc+10);
@@ -1023,7 +1026,8 @@ $pdf->SetFont('Arial','',$fontsize);
   $pdf-> SetXY($xawal,$yawaldoc);
   $pdf->Cell(0,1,"KOP SURAT",0,1,"C"); 
   $pdf->SetFont('Arial','',$fontsize);
-   $no = $AWAL;   
+   $xr = 45;
+   $no = 0;
    $baris = 0;  
    while($data = $hasil->fetch_assoc()) {  
        $no++;  

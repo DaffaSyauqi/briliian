@@ -256,7 +256,7 @@ if($proc == "viewdetail") {
 //-------- Download in PDF Format -------------------------- 
 if($proc == "pdf") { 
     /** Error reporting */
-  $hsl_list=download_pdf($_REQUEST['filter'],$_REQUEST['kyw'],$AWAL,$JUM); 
+  $hsl_list=download_pdf($conn,($_REQUEST['filter'] ?? ''),($_REQUEST['kyw'] ?? ''),$AWAL,$JUM);
  }   
 //-------- Download in Excel Format -------------------------- 
 if($proc == "excel") { 
@@ -565,7 +565,7 @@ $cmd_sql ="UPDATE info_app set app_name='$app_name',app_description='$app_descri
 //-------------------------------------------
 //  FUNCTION PDF FORMAT
 //-------------------------------------------
-function download_pdf($conn,$filter,$kyw,$AWAL,$JUM) { 
+function download_pdf($conn,$filter,$kyw,$AWAL,$JUM) {
     require_once "circle.php"; 
 //-------------------------------------------
   $posX = "145";

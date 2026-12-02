@@ -302,12 +302,12 @@ if($proc == "viewdetail") {
 //-------- Download in PDF Format -------------------------- 
 if($proc == "pdf") { 
     /** Error reporting */
-  $hsl_list=download_pdf($conn,$_REQUEST['filter'],$_REQUEST['kyw'],$AWAL,$JUM); 
+  $hsl_list=download_pdf($conn,($_REQUEST['filter'] ?? ''),($_REQUEST['kyw'] ?? ''),$AWAL,$JUM);
  }   
 //-------- PDF Format View-------------------------- 
 if($proc == "pdf_view") { 
     /** Error reporting */
-  $hsl_list=pdf_view($conn,$_REQUEST['id']); 
+  $hsl_list=pdf_view($conn,($_REQUEST['id'] ?? ''));
  }   
 //-------- Download in Excel Format -------------------------- 
 if($proc == "excel") { 
@@ -872,7 +872,8 @@ $pdf->SetFont('Arial','',$fontsize);
   $pdf-> SetXY($xawal,$yawaldoc);
   $pdf->Cell(0,1,"KOP SURAT",0,1,"C"); 
   $pdf->SetFont('Arial','',$fontsize);
-   $no = $AWAL;   
+   $xr = 45;
+   $no = 0;
    $baris = 0;  
    while($data = $hasil->fetch_assoc())  
    {  

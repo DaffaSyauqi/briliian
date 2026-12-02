@@ -489,7 +489,7 @@ if($proc == "viewdetail") {
 //-------- Download in PDF Format -------------------------- 
 if($proc == "pdf") { 
     /** Error reporting */
-  $hsl_list=download_pdf($_REQUEST['filter'],$_REQUEST['kyw'],$AWAL,$JUM); 
+  $hsl_list=download_pdf($conn,($_REQUEST['filter'] ?? ''),($_REQUEST['kyw'] ?? ''),$AWAL,$JUM);
  }   
 //-------- Download in Excel Format -------------------------- 
 if($proc == "excel") { 
@@ -1082,7 +1082,7 @@ $cmd_sql ="UPDATE dosen set dosen_email='$dosen_email', dosen_id='$dosen_id',dos
 //-------------------------------------------
 //  FUNCTION PDF FORMAT
 //-------------------------------------------
-function download_pdf($conn,$filter,$kyw,$AWAL,$JUM) { 
+function download_pdf($conn,$filter,$kyw,$AWAL,$JUM) {
     $cmd_count = "";
     require_once "circle.php"; 
 //-------------------------------------------
@@ -1177,7 +1177,7 @@ $pdf->SetFont('Arial','',$fontsize);
        $pdf->Line($xawal+$xr,$yr-$wi,$xawal+$xr,$yr+$wi); 
        $xr=150;  
        $pdf->SetXY($xawal+$xr,$yr);
-       $nama_pangkat = pangkat_name($data['dosen_jabatan']);
+       $nama_pangkat = pangkat_name($conn,$data['dosen_jabatan']);
        $pdf->Cell(0,1,"$nama_pangkat",0,1,"L"); 
        $pdf->Line($xawal+$xr,$yr-$wi,$xawal+$xr,$yr+$wi); 
        $xr=175;  
