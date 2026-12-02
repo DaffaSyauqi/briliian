@@ -310,7 +310,7 @@ if($proc == "viewdetail") {
 //-------- Download in PDF Format -------------------------- 
 if($proc == "pdf") { 
     /** Error reporting */
-  $hsl_list=download_pdf($_REQUEST['filter'],$_REQUEST['kyw'],$AWAL,$JUM); 
+  $hsl_list=download_pdf($conn,($_REQUEST['filter'] ?? ''),($_REQUEST['kyw'] ?? ''),$AWAL,$JUM);
  }   
 //-------- Download in Excel Format -------------------------- 
 if($proc == "excel") { 
@@ -633,7 +633,7 @@ $cmd_sql ="UPDATE stru_prodi set prodi_id='$prodi_id',prodi_fakultas='$prodi_fak
 //-------------------------------------------
 //  FUNCTION PDF FORMAT
 //-------------------------------------------
-function download_pdf($filter,$kyw,$AWAL,$JUM) { 
+function download_pdf($conn,$filter,$kyw,$AWAL,$JUM) {
     $cmd_count = "";
     require_once "circle.php"; 
 //-------------------------------------------
@@ -661,7 +661,7 @@ $pdf->SetFont('Arial','',$fontsize);
 //-------------------------------------------
   $pdf->AddPage();
 //-------------------------------------------
-  $cmd_sql = "SELECT * from prodi  ";
+  $cmd_sql = "SELECT * from stru_prodi  ";
 // Filter 
  $flag_first = 0; //tag for cascade filter
  $cmd_count = "";
