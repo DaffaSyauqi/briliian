@@ -32,7 +32,7 @@ if(!isset($_SESSION['str_user_id']))
 
   $conn=db_function();
   $proc = $_REQUEST['proc']; 
-  $tid = $_REQUEST['tid']; 
+  $tid = $_REQUEST['tid'] ?? '';
   list($add,$edit,$delete,$view,$report)=explode(";",get_access_module($conn,$module_name,$type_user));
   //print "$add,$edit,$delete,$view,$report";
 if ($proc != "excel" AND $proc != "pdf") { 
@@ -333,7 +333,8 @@ if($proc == "delete_handler") {
  }    
 //-------- View Detail -------------------------- 
 if($proc == "view_add_form") { 
-   $id = $_REQUEST['id']; 
+   $id = $_REQUEST['id'] ?? '';
+   $new = "";
    $nama_therapist=therapist_name($conn,$tid);
    $cmd_sql ="SELECT * FROM user   WHERE user_source_id= '$tid'";
    $hasil = $conn->query($cmd_sql); 
