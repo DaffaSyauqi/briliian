@@ -1,0 +1,745 @@
+body.legacy-module {
+  background: var(--app-bg);
+  color: var(--app-text);
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: auto;
+  padding: 26px clamp(16px, 2.4vw, 34px) 40px;
+}
+
+body.legacy-module.legacy-module--form {
+  background: var(--app-surface);
+  padding: 24px clamp(16px, 2.4vw, 28px) 32px;
+}
+
+.legacy-page-heading {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--app-border);
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+}
+
+.legacy-page-heading__icon {
+  align-items: center;
+  background: var(--app-primary-soft);
+  border-radius: 13px;
+  color: var(--app-primary);
+  display: inline-flex;
+  flex: 0 0 46px;
+  font-size: 21px;
+  height: 46px;
+  justify-content: center;
+  width: 46px;
+}
+
+.legacy-page-heading__eyebrow {
+  color: var(--app-muted);
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.legacy-page-heading h1 {
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.legacy-page-heading p {
+  color: var(--app-muted);
+  font-size: 12.5px;
+  margin: 5px 0 0;
+}
+
+body.legacy-module center {
+  text-align: left;
+}
+
+body.legacy-module font,
+body.legacy-module font[face] {
+  font-family: inherit !important;
+}
+
+body.legacy-module hr {
+  border: 0;
+  border-top: 1px solid var(--app-border);
+  margin: 18px 0;
+}
+
+body.legacy-module font[size="4"] {
+  color: var(--app-text) !important;
+  font-size: 19px !important;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+body.legacy-module font[color="RED"] {
+  color: var(--app-danger) !important;
+}
+
+body.legacy-module table[border="1"] {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border) !important;
+  border-collapse: separate !important;
+  border-radius: 12px;
+  border-spacing: 0 !important;
+  box-shadow: var(--app-shadow-sm);
+  margin: 12px 0 20px;
+  overflow: hidden;
+  width: 100% !important;
+}
+
+body.legacy-module table[border="1"] td,
+body.legacy-module table[border="1"] th {
+  background: transparent;
+  border: 0 !important;
+  border-bottom: 1px solid var(--app-border) !important;
+  padding: 10px 12px !important;
+  vertical-align: top;
+}
+
+body.legacy-module table[border="1"] tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+body.legacy-module tr[bgcolor="#ffffc6"] td {
+  background: var(--app-primary-faint) !important;
+  color: var(--app-text);
+  font-weight: 700;
+}
+
+body.legacy-module td[bgcolor="#ffffc6"] {
+  background: #fbfcfe !important;
+}
+
+body.legacy-module td[bgcolor="#99bbc6"] {
+  background: var(--app-primary-soft) !important;
+}
+
+body.legacy-module tr[bgcolor="#FFFFFF"] td,
+body.legacy-module tr[bgcolor="#F0F0F0"] td {
+  background: var(--app-surface) !important;
+}
+
+body.legacy-module table[border="1"] tr:hover td {
+  background: #f8fafc !important;
+}
+
+body.legacy-module form table[border="1"] > tbody > tr > td:first-child {
+  color: var(--app-muted);
+  font-weight: 650;
+  width: 220px;
+}
+
+body.legacy-module input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+body.legacy-module select,
+body.legacy-module textarea {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 8px;
+  color: var(--app-text);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 100%;
+  outline: 0;
+  padding: 8px 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.legacy-module input[type="text"],
+body.legacy-module input[type="email"],
+body.legacy-module input[type="password"],
+body.legacy-module input[type="number"] {
+  min-width: 220px;
+}
+
+body.legacy-module select {
+  min-width: 180px;
+}
+
+body.legacy-module textarea {
+  min-height: 86px;
+  resize: vertical;
+  width: 100%;
+}
+
+body.legacy-module input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus,
+body.legacy-module select:focus,
+body.legacy-module textarea:focus {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 3px rgba(10, 69, 149, 0.12);
+}
+
+body.legacy-module input[type="file"] {
+  background: #f8fafc;
+  border-style: dashed;
+  cursor: pointer;
+  padding: 9px 10px;
+}
+
+body.legacy-module input[type="submit"],
+body.legacy-module input[type="button"],
+body.legacy-module button {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--app-primary) !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  box-shadow: none;
+  color: #ffffff !important;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+  margin: 1px 2px;
+  padding: 8px 14px !important;
+  text-decoration: none;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.legacy-module input[type="submit"]:hover,
+body.legacy-module input[type="button"]:hover,
+body.legacy-module button:hover {
+  background: var(--app-primary-dark) !important;
+  box-shadow: 0 3px 9px rgba(10, 69, 149, 0.18);
+}
+
+body.legacy-module input[value*="back" i],
+body.legacy-module input[value*="close" i],
+body.legacy-module input[value*="cancel" i],
+body.legacy-module input[value*="kembali" i] {
+  background: var(--app-surface) !important;
+  border-color: var(--app-border-strong) !important;
+  color: var(--app-muted) !important;
+}
+
+body.legacy-module input[value*="back" i]:hover,
+body.legacy-module input[value*="close" i]:hover,
+body.legacy-module input[value*="cancel" i]:hover,
+body.legacy-module input[value*="kembali" i]:hover {
+  background: #f8fafc !important;
+  border-color: var(--app-border-strong) !important;
+}
+
+body.legacy-module input[value*="reviewed" i],
+body.legacy-module input[value*="approve" i],
+body.legacy-module input[value*="setuju" i] {
+  background: var(--app-success) !important;
+}
+
+body.legacy-module input[value*="penetapan" i],
+body.legacy-module input[value*="reject" i],
+body.legacy-module input[value*="tolak" i] {
+  background: var(--app-danger) !important;
+}
+
+body.legacy-module a {
+  color: var(--app-primary);
+  font-weight: 600;
+}
+
+body.legacy-module a:hover {
+  color: var(--app-primary-dark);
+}
+
+body.legacy-module .legacy-action-link {
+  align-items: center;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
+  border-radius: 8px;
+  color: var(--app-muted);
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 6px;
+  line-height: 1;
+  margin: 0 5px 8px 0;
+  padding: 8px 11px;
+}
+
+body.legacy-module .legacy-action-link:hover {
+  background: #f8fafc;
+  border-color: var(--app-border-strong);
+  color: var(--app-text);
+}
+
+body.legacy-module .legacy-action-link--primary {
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+  color: #ffffff;
+}
+
+body.legacy-module .legacy-action-link--primary:hover {
+  background: var(--app-primary-dark);
+  border-color: var(--app-primary-dark);
+  color: #ffffff;
+}
+
+body.legacy-module .legacy-upload-link {
+  background: var(--app-primary-soft);
+  border-color: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 11px;
+  padding: 6px 9px;
+}
+
+body.legacy-module .legacy-upload-link:hover {
+  background: #dbe9fb;
+  border-color: #dbe9fb;
+  color: var(--app-primary-dark);
+}
+
+body.legacy-module table[border="1"] img {
+  max-width: 100%;
+}
+
+body.legacy-module table.legacy-data-table td img:not(.dosen-avatar) {
+  height: auto;
+  max-height: 72px;
+  max-width: 140px;
+  object-fit: contain;
+  width: auto;
+}
+
+body.legacy-module input[style*="yellow"] {
+  background: var(--app-warning-soft) !important;
+  border-color: #fde68a !important;
+  color: var(--app-warning) !important;
+}
+
+body.legacy-module input[style*="yellow"]:hover {
+  background: #fef3c7 !important;
+  box-shadow: none;
+}
+
+body.legacy-module form {
+  margin: 0;
+}
+
+@media (max-width: 767.98px) {
+  body.legacy-module {
+    padding: 18px 14px 30px;
+  }
+
+  body.legacy-module.legacy-module--form {
+    padding: 18px 14px 26px;
+  }
+
+  body.legacy-module form table[border="1"] > tbody > tr > td:first-child {
+    width: auto;
+  }
+
+  .legacy-page-heading {
+    gap: 11px;
+    margin-bottom: 16px;
+  }
+
+  .legacy-page-heading__icon {
+    flex-basis: 40px;
+    font-size: 18px;
+    height: 40px;
+    width: 40px;
+  }
+}
+
+body.legacy-module tr[bgcolor="gold"] td {
+  background: #f8fafc !important;
+}
+
+body.legacy-module .legacy-table-card {
+  margin: 14px 0 20px;
+  overflow: hidden;
+}
+
+body.legacy-module table.legacy-data-table {
+  background: var(--app-surface);
+  border: 0 !important;
+  border-collapse: separate !important;
+  border-radius: 0;
+  border-spacing: 0 !important;
+  box-shadow: none;
+  margin: 0;
+  min-width: 1050px;
+  width: 100% !important;
+}
+
+body.legacy-module table.legacy-data-table tr td {
+  background: var(--app-surface) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--app-border) !important;
+  color: var(--app-text);
+  font-size: 12px;
+  padding: 14px !important;
+  vertical-align: middle;
+}
+
+body.legacy-module table.legacy-data-table tr td font {
+  font-size: inherit !important;
+}
+
+body.legacy-module table.legacy-data-table tr:first-child td {
+  background: var(--app-primary-faint) !important;
+  border-bottom: 1px solid var(--app-border) !important;
+  color: var(--app-muted) !important;
+  font-size: 10px !important;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 13px 14px !important;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+body.legacy-module table.legacy-data-table tr:first-child td font {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+body.legacy-module table.legacy-data-table tr:hover td {
+  background: #f8fafc !important;
+}
+
+body.legacy-module table.legacy-data-table tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+body.legacy-module table.legacy-data-table td a:not(.doc-link):not(.action-link):not(.legacy-action-link) {
+  color: var(--app-primary);
+}
+
+body.legacy-module .dosen-cell {
+  align-items: center;
+  display: flex;
+  gap: 11px;
+  min-width: 220px;
+}
+
+body.legacy-module .dosen-avatar {
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  flex: 0 0 42px;
+  height: 42px;
+  object-fit: cover;
+  width: 42px;
+}
+
+body.legacy-module .dosen-cell .cell-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+body.legacy-module .dosen-cell .cell-subtitle {
+  color: var(--app-muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+  margin-top: 2px;
+  max-width: 260px;
+}
+
+body.legacy-module .action-stack {
+  min-width: 120px;
+}
+
+body.legacy-module .action-link {
+  white-space: nowrap;
+}
+
+body.legacy-module td.legacy-prasyarat-cell {
+  min-width: 230px;
+}
+
+body.legacy-module .prasyarat-summary .prasyarat-line {
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.legacy-module .prasyarat-summary .action-link {
+  margin-top: 6px;
+}
+
+body.legacy-module td.legacy-reviewer-cell {
+  min-width: 170px;
+}
+
+body.legacy-module td.legacy-reviewer-cell > font {
+  display: block;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.legacy-module td.legacy-reviewer-cell > br {
+  display: none;
+}
+
+body.legacy-module td.legacy-reviewer-cell .action-link {
+  display: flex;
+  margin-top: 4px;
+}
+
+body.legacy-module .legacy-status-icon {
+  align-items: center;
+  color: var(--app-primary);
+  display: inline-flex;
+  font-size: 22px;
+  justify-content: center;
+  line-height: 1;
+  margin: 0 3px 4px;
+}
+
+body.legacy-module .legacy-status-icon--success {
+  color: var(--app-success);
+}
+
+body.legacy-module .legacy-page-heading {
+  align-items: flex-end;
+  border-bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 0;
+}
+
+body.legacy-module .legacy-page-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+body.legacy-module .legacy-page-actions .legacy-header-form {
+  margin: 0;
+}
+
+body.legacy-module .legacy-page-actions .btn {
+  -webkit-appearance: none;
+  align-items: center;
+  appearance: none;
+  border: 1px solid transparent !important;
+  border-radius: var(--app-radius-sm) !important;
+  box-shadow: none;
+  display: inline-flex;
+  font-family: inherit;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  gap: 7px;
+  justify-content: center;
+  line-height: 1.5;
+  margin: 0 !important;
+  padding: 9px 16px !important;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body.legacy-module .legacy-page-actions .btn-primary {
+  background: var(--app-primary) !important;
+  border-color: var(--app-primary) !important;
+  color: #ffffff !important;
+}
+
+body.legacy-module .legacy-page-actions .btn-primary:hover {
+  background: var(--app-primary-dark) !important;
+  border-color: var(--app-primary-dark) !important;
+  color: #ffffff !important;
+}
+
+body.legacy-module .legacy-page-actions .btn-light {
+  background: var(--app-primary-faint) !important;
+  border-color: transparent !important;
+  color: var(--app-primary) !important;
+}
+
+body.legacy-module .legacy-page-actions .btn-light:hover {
+  background: var(--app-primary-soft) !important;
+  color: var(--app-primary-dark) !important;
+}
+
+body.legacy-module .legacy-toolbar-card {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 15px 18px;
+}
+
+body.legacy-module .legacy-toolbar-card .toolbar-form {
+  align-items: center;
+  display: flex;
+  flex: 1 1 720px;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0;
+}
+
+body.legacy-module .legacy-toolbar-card .form-control {
+  background: var(--app-surface) !important;
+  border: 1px solid var(--app-border-strong) !important;
+  border-radius: 8px !important;
+  color: var(--app-text) !important;
+  flex: 1 1 260px;
+  font-size: 13px !important;
+  line-height: 1.4;
+  max-width: 380px;
+  min-width: 220px;
+  padding: 9px 12px !important;
+  width: auto;
+}
+
+body.legacy-module .legacy-toolbar-card .form-control::placeholder {
+  color: var(--app-muted-light);
+}
+
+body.legacy-module .legacy-toolbar-card .form-select {
+  background-color: var(--app-surface) !important;
+  border: 1px solid var(--app-border-strong) !important;
+  border-radius: 8px !important;
+  color: var(--app-text) !important;
+  flex: 1 1 230px;
+  font-size: 13px !important;
+  line-height: 1.4;
+  max-width: 320px;
+  min-width: 190px;
+  padding: 9px 34px 9px 12px !important;
+  width: auto;
+}
+
+body.legacy-module .legacy-toolbar-card .btn {
+  border-radius: var(--app-radius-sm) !important;
+  box-shadow: none;
+  flex: 0 0 auto;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  margin: 0 !important;
+  padding: 9px 16px !important;
+}
+
+body.legacy-module .legacy-toolbar-card .btn-primary {
+  background: var(--app-primary) !important;
+  border-color: var(--app-primary) !important;
+  color: #ffffff !important;
+}
+
+body.legacy-module .legacy-toolbar-card .btn-primary:hover {
+  background: var(--app-primary-dark) !important;
+  border-color: var(--app-primary-dark) !important;
+}
+
+body.legacy-module .legacy-toolbar-meta {
+  align-items: center;
+  color: var(--app-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 8px;
+}
+
+body.legacy-module .legacy-toolbar-pager {
+  align-items: center;
+  display: flex;
+  gap: 5px;
+  margin-left: 6px;
+}
+
+body.legacy-module .legacy-toolbar-pager form {
+  margin: 0;
+}
+
+body.legacy-module .legacy-pager-button {
+  align-items: center;
+  background: var(--app-surface) !important;
+  border: 1px solid var(--app-border-strong) !important;
+  border-radius: 7px !important;
+  color: var(--app-muted) !important;
+  display: inline-flex;
+  font-size: 12px !important;
+  height: 30px;
+  justify-content: center;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 30px;
+}
+
+body.legacy-module .legacy-pager-button:hover {
+  background: var(--app-primary-faint) !important;
+  color: var(--app-primary) !important;
+}
+
+@media (max-width: 767.98px) {
+  body.legacy-module .legacy-page-heading {
+    align-items: flex-start;
+  }
+}
+
+body.legacy-module .legacy-toolbar-card .toolbar-form .form-control {
+  max-width: 380px !important;
+}
+
+body.legacy-module .legacy-toolbar-card .toolbar-form .form-select {
+  max-width: 320px !important;
+}
+
+body.legacy-module .legacy-toolbar-card .form-select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2364748B' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+  background-position: right 12px center !important;
+  background-repeat: no-repeat !important;
+  background-size: 14px 10px !important;
+}
+
+body.legacy-module--form .legacy-form {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-sm);
+  margin: 0 auto 18px;
+  max-width: 860px;
+  padding: 22px 24px;
+}
+
+body.legacy-module--form .legacy-form table[border="1"] {
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+}
+
+body.legacy-module--form .legacy-form table[border="1"] td {
+  border-bottom: 1px solid var(--app-border) !important;
+  padding: 10px 8px !important;
+}
+
+body.legacy-module--form .legacy-form table[border="1"] tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+body.legacy-module--form .legacy-form table[border="1"] td:first-child {
+  color: var(--app-muted);
+  font-weight: 650;
+  width: 34%;
+}
+
+body.legacy-module--form .legacy-form input[type="submit"],
+body.legacy-module--form .legacy-form input[type="button"] {
+  min-width: 96px;
+}
+
+body.legacy-module--form .legacy-form br + br {
+  display: none;
+}

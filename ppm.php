@@ -32,61 +32,75 @@ $proj = $_REQUEST['proj'] ?? '';
 $asal = $_REQUEST['asal'] ?? '';
 $opr=$_SESSION['str_user_id'];
 $type_user=$_SESSION['type_user'];
+$page_title = "Usulan Penelitian/Pengabdian";
+
+if ($proc == "add") {
+   $page_title = "Tambah Usulan";
+} elseif ($proc == "edit") {
+   $page_title = "Edit Usulan";
+} elseif ($proc == "delete") {
+   $page_title = "Hapus Usulan";
+} elseif ($proc == "kirim") {
+   $page_title = "Kirim Proposal";
+}
+
 if ($proc != "excel" AND $proc != "pdf" AND $proc != "pdf_view") { 
 ?> 
-
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title><?= htmlspecialchars($page_title, ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261205-14">
+</head>
+<body class="module-page">
+<div class="module-wrap">
 <SCRIPT LANGUANGE="JAVASCRIPT" TYPE="TEXT/JAVASCRIPT">
 function editWindow(nam) {
-   leftPos=0 
-   if(screen) {
-     leftPos=screen.width - 255
-    }
-   edWindow = window.open(nam,'edwin','width=750,height=500,top=100,left=200,scrollbars=1') 
-   edWindow.focus() 
+   var title = "Form Usulan";
+   if (nam.indexOf("proc=add") !== -1) {
+      title = "Tambah Usulan";
+   } else if (nam.indexOf("proc=edit") !== -1) {
+      title = "Edit Usulan";
+   } else if (nam.indexOf("proc=delete") !== -1) {
+      title = "Hapus Usulan";
+   } else if (nam.indexOf("proc=kirim") !== -1) {
+      title = "Kirim Proposal";
+   }
+
+   if (window.parent && window.parent !== window && typeof window.parent.openFormModal === "function") {
+      window.parent.openFormModal(nam, title);
+      return;
+   }
+
+   var edWindow = window.open(nam, "edwin", "width=900,height=720,top=100,left=200,scrollbars=1");
+   if (edWindow) {
+      edWindow.focus();
+   }
 }
 function refreshParent(newUrl) {
-   opener.document.location = newUrl 
+   if (window.parent && window.parent !== window && typeof window.parent.reloadMainContent === "function") {
+      window.parent.reloadMainContent();
+      return;
+   }
+   if (window.opener && !window.opener.closed) {
+      window.opener.document.location = newUrl;
+   }
 }
 function tutupWindow(newUrl) {
-      refreshParent(newUrl)  
-      window.close()
+   if (window.parent && window.parent !== window && typeof window.parent.closeFormModal === "function") {
+      window.parent.closeFormModal();
+      return;
+   }
+   refreshParent(newUrl);
+   window.close();
 }
 </SCRIPT>
-<style>
-   .header {
-      float:left;
-      width:100%;
-      height:135;
-    }
-   .footer {
-      float:left;
-      width:100%;
-      height:45;
-    }
-   .menu {
-      float:left;
-      width:10%;
-      height:73%;
-    }
-    .mainContent {
-      float:left;
-      width:100%;
-      height:73%;
-    }
-  </style>
-<script type="text/javascript" src="calendarDateInput.js"> 
-
-         /***********************************************
-          * Jason's Date Input Calendar- By Jason Moon http://calendar.moonscript.com/dateinput.cfm
-          * Script featured on and available at http://www.dynamicdrive.com
-          * Keep this notice intact for use.
-          * Untuk Calender copy kan java script pendukung ke directory yg sama:
-          * calendarDateInput.js
-          * prev.gif
-          * next.gif
-          * calendar.jpg
-         ***********************************************/
- </script>
+<script type="text/javascript" src="calendarDateInput.js"></script>
 
 
 <?php 
@@ -113,536 +127,606 @@ $ACL="1;1;1;1;1;";
 list($add,$edit,$delete,$view,$report)=explode(";",$ACL); 
 // ------------------------------------------------------------------------------------------------------- 
 if($proc == "") { 
- print "<table><tr>"; 
-//List Table ppm 
-   if($add == 1 ) { 
-      print "<td>"; 
-      print "<form action=\"ppm.php\" method=\"POST\" >"; 
-      print "<input type=\"hidden\" name=\"proc\" value=\"add\">"; 
-      print "<input type=\"hidden\" name=\"asal\" value=\"$asal\">";
-      print "<input type=\"submit\" name=\"sbm\" value=\"Add\">";
-      print "</form>"; 
-      print "</td>"; 
-   }   
-      print "<td>"; 
-      if($asal == "") {
-          print "<form action=\"index.php?mnid=\" method=\"POST\" target=\"_parent\" >"; 
-      } else {
-          print "<form action=\"$asal\" method=\"POST\" target=\"_parent\" >";
-      } 
-      print "<input type=\"submit\" name=\"sbm\" value=\"Back\">";
-      print "</form>"; 
-      print "</td>"; 
-      if($type_user == "admin") {
-        /* 
-         print "<td>"; 
-         print "<form action=\"ppm.php\" method=\"POST\" >"; 
-         print "<input type=\"hidden\" name=\"filter\" value=\"$_REQUEST[filter]\">"; 
-         print "<input type=\"hidden\" name=\"kyw\" value=\"$_REQUEST[kyw]\">"; 
-         print "<input type=\"hidden\" name=\"proc\" value=\"excel\">"; 
-         print "<input type=\"hidden\" name=\"asal\" value=\"$asal\">";
-         print "<input type=\"submit\" name=\"sbm\" value=\"Excel\">";
-         print "</form>"; 
-         print "</td>"; 
-         print "<td>"; 
-         print "<form action=\"ppm.php\" method=\"POST\" >"; 
-         print "<input type=\"hidden\" name=\"filter\" value=\"$_REQUEST[filter]\">"; 
-         print "<input type=\"hidden\" name=\"kyw\" value=\"$_REQUEST[kyw]\">"; 
-         print "<input type=\"hidden\" name=\"proc\" value=\"pdf\">"; 
-         print "<input type=\"hidden\" name=\"asal\" value=\"$asal\">";
-         print "<input type=\"submit\" name=\"sbm\" value=\"Pdf\">";
-         print "</form>"; 
-         print "</td>"; 
-         */
-      }
-     print "</tr></table>\n";
-     $hsl_list=list_data($conn,$_REQUEST['filter'],$_REQUEST['kyw'],$AWAL,$JUM,$ACL); 
- }   
+   $filter_val = $_REQUEST['filter'] ?? '';
+   $kyw_val = $_REQUEST['kyw'] ?? '';
+   $back_target = $asal == "" ? "index.php?mnid=home" : $asal;
+   $add_url = "ppm.php?proc=add&asal=ppm.php&awal=$AWAL";
+?>
+<div class="page-heading">
+   <div class="page-heading__copy">
+      <div class="eyebrow"><i class="bi bi-file-earmark-text"></i> Usulan</div>
+      <h1 class="page-title">Usulan Penelitian/Pengabdian</h1>
+      <p class="page-subtitle">Kelola data usulan, dokumen, status pengiriman, dan kelengkapan proposal.</p>
+   </div>
+   <div class="page-actions">
+      <a class="btn btn-light btn-icon" href="<?= htmlspecialchars($back_target, ENT_QUOTES, 'UTF-8') ?>" target="_parent">
+         <i class="bi bi-arrow-left"></i> Kembali
+      </a>
+      <?php if ($add == 1): ?>
+         <button class="btn btn-primary btn-icon" type="button" onclick="editWindow('<?= htmlspecialchars($add_url, ENT_QUOTES, 'UTF-8') ?>')">
+            <i class="bi bi-plus-lg"></i> Tambah Usulan
+         </button>
+      <?php endif; ?>
+   </div>
+</div>
+<?php
+   $hsl_list = list_data($conn, $filter_val, $kyw_val, $AWAL, $JUM, $ACL);
+}
 //-------- Add Form -------------------------- 
-if($proc == "add") { 
-         print "<center><font size=4 face=\"arial\"><b>Tambah Usulan</b></font><br><br>\n";   
-         print "<form action=\"$_SERVER[PHP_SELF]\" method=\"post\" ENCTYPE=\"multipart/form-data\">\n";   
-         print "<table border=1 style=\"border-collapse:collapse\" cellpadding=3>\n";   
-         //print "<tr><td><font face=\"arial\" size=2 ><b>ppm_seqn</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_seqn\" value=\"$isi\" ></td></tr>\n"; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>Skema</b></font></td>";
-         if($proj != "") {
-             $nameproj=get_project_name2($conn,$proj);
-             //$opt_project=get_projectid_option2($conn,$proj);
-             print "<td bgcolor=\"#ffffc6\"><input name=\"ppm_project\" type=\"hidden\" value=\"$proj\" READONLY>$nameproj</td></tr>\n";
-             //print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_project\" READONLY>$opt_project</select></td></tr>\n";  
-         } else {
-             $opt_project=get_projectid_option2($conn,"");
-             print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_project\" READONLY>$opt_project</select></td></tr>\n"; 
-         }
-         
-         
-         //$kode = generate_unik_ppm_code($conn);
-         //print "<tr><td><font face=\"arial\" size=2 ><b>ppm_id</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_id\" value=\"$kode\" ></td></tr>\n"; 
-          print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Judul</b></font></td>";
-          print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_judul\" cols=\"50\" rows=\"2\"></textarea></td></tr>\n";
-          print "<tr bgcolor=\"#99bbc6\"><td colspan=\"2\" align=\"left\"><font face=\"arial\" size=2 ><i><b>Data Ketua</i></b></font></td></tr>\n"; 
-          print "<tr><td><font face=\"arial\" size=2 ><b>Ketua</b></font></td>";
-          if($type_user == "Dosen")
-          {
-             $id_dosen=dosen_name_from_userid($conn,$opr);
-             $prodi_id=get_user_prodi($conn,$opr);
-             $d_nidn =dosen_nidn_from_userid($conn,$opr);
-             print "<td bgcolor=\"#ffffc6\"><input type=\"hidden\" name=\"ppm_ketua_code\" value=\"$id_dosen\" >\n"; 
-             $nama_dosen=dosen_name($conn,$id_dosen); 
-             list($jabat,$sts,$ahli)=explode(";",dosen_atribut($conn,$id_dosen));
-             print "$nama_dosen</td></tr>";
-             print "<tr><td><font face=\"arial\" size=2 ><b>NIDN</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ketua_nidn\" value=\"$d_nidn\" ></td></tr>\n"; 
-             $nama_prodi=prodi_name($conn,$prodi_id);        
-             print "<tr><td><font face=\"arial\" size=2 ><b>Program Studi</b></font></td>";
-             print "<td bgcolor=\"#ffffc6\"><input type=\"hidden\" name=\"ppm_prodi\" value=$prodi_id>$nama_prodi</td></tr>\n"; 
-          }
-          if($type_user == "admin") {
-             $optdosen=opt_dosen($conn,"");            
-             print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_ketua_code\" >$optdosen</select></td></tr>\n"; 
-             print "<tr><td><font face=\"arial\" size=2 ><b>NIDN</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ketua_nidn\" value=\"$isi\" ></td></tr>\n"; 
-         $optprodi = opt_prodi($conn,"");
-         print "<tr><td><font face=\"arial\" size=2 ><b>Program Studi</b></font></td><td bgcolor=\"#ffffc6\"><select name=\"ppm_prodi\" >$optprodi</select></td></tr>\n"; 
-         }
-         //print "<tr><td><font face=\"arial\" size=2 ><b>Ketua ID</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ketua_code\" value=\"$isi\" ></td></tr>\n"; 
-         
-         $optfakultas=opt_fakultas($conn,"");
-         print "<tr><td><font face=\"arial\" size=2 ><b>Fakultas</b></font></td><td bgcolor=\"#ffffc6\"><select name=\"ppm_fakultas\"  >$optfakultas</select></td></tr>\n"; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Keahlian</b></font></td><td bgcolor=\"#ffffc6\">";
-         print "<textarea name=\"ppm_keahlian\" cols=50 rows=\"3\">$ahli</textarea></td></tr>\n"; 
-         print "<tr bgcolor=\"#99bbc6\"><td colspan=\"2\" align=\"left\"><font face=\"arial\" size=2 ><i><b>Data Proposal</i></b></font></td></tr>\n"; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Ringkasan</b></font></td><td bgcolor=\"#ffffc6\"><textarea name=\"ppm_ringkasan\" cols=\"100\" rows=\"3\" required></textarea></td></tr>\n"; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Kata Kunci</b></font></td><td bgcolor=\"#ffffc6\"><textarea name=\"ppm_katakunci\" cols=\"100\" rows=\"3\" required></textarea></td></tr>\n";
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Pendahuluan</b></font></td><td bgcolor=\"#ffffc6\"><textarea name=\"ppm_pendahuluan\" cols=\"100\" rows=\"10\" maxlength=\"1000\" required></textarea></td></tr>\n";
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Permasalahan (Khusus PKM)</b></font></td><td bgcolor=\"#ffffc6\"><textarea name=\"ppm_permasalahan\" cols=\"100\" rows=\"10\" maxlength=\"500\"></textarea></td></tr>\n";
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Solusi (Khusus PKM)</b></font></td><td bgcolor=\"#ffffc6\"><textarea name=\"ppm_solusi\" cols=\"100\" rows=\"10\" maxlength=\"1500\"></textarea></td></tr>\n";
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Metode</b></font></td><td bgcolor=\"#ffffc6\"><textarea name=\"ppm_metode\" cols=\"100\" rows=\"10\" maxlength=\"1500\" required></textarea></td></tr>\n";
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Gambaran IPTEKS (Khusus PKM)</b></font></td><td bgcolor=\"#ffffc6\"><textarea name=\"ppm_gmbripteks\" cols=\"100\" rows=\"10\" maxlength=\"500\"></textarea></td></tr>\n";
-         //  print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Jadwal Pelaksanaan</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"FILE\" name=\"ppm_jadwal\" value=\"$isi\" required></td></tr>\n"; 
-         //  print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Rangkuman Rencana Anggaran Biaya (Khusus PKM)</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"FILE\" name=\"ppm_rab\" value=\"$isi\"></td></tr>\n"; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Daftar Pustaka</b></font></td><td bgcolor=\"#ffffc6\"><textarea name=\"ppm_dafpus\" cols=\"100\" rows=\"10\" required></textarea></td></tr>\n";
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Upload File</b></font></td><td bgcolor=\"#ffffc6\"><input type=\"FILE\" name=\"ppm_uploadfile\" value=\"$isi\" required></td></tr>\n"; 
-         $asal = $_REQUEST['asal'] ?? '';
-         print "<input type=\"hidden\" name=\"proc\" value=\"add_handler\">"; 
-         print "<input type=\"hidden\" name=\"asal\" value=\"$asal\">"; 
-         print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\">\n"; 
-         
-         print "<a href=\"$asal\"><input type=\"button\" name=proc1 value=\"Cancel\"></a>\n"; 
-         print "</td></tr>\n"; 
-         print "</table></form></center>\n";  
- }    
+if($proc == "add") {
+   $ahli_value = $ahli ?? '';
+   $asal_value = $_REQUEST['asal'] ?? '';
+
+   if($proj != "") {
+      $nameproj = get_project_name2($conn, $proj);
+   } else {
+      $opt_project = get_projectid_option2($conn, "");
+   }
+
+   $optfakultas = opt_fakultas($conn, "");
+?>
+<div class="form-card surface-card">
+   <div class="form-card__header">
+      <div>
+         <div class="eyebrow"><i class="bi bi-file-earmark-plus"></i> Usulan Baru</div>
+         <h1>Tambah Usulan</h1>
+         <p>Lengkapi data ketua dan dokumen proposal penelitian atau pengabdian.</p>
+      </div>
+      <button class="btn btn-light" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">
+         <i class="bi bi-x-lg"></i>
+      </button>
+   </div>
+   <form action="<?= htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') ?>" method="post" enctype="multipart/form-data">
+      <div class="form-card__body">
+         <section class="form-section">
+            <div class="form-section__title"><i class="bi bi-diagram-3"></i> Data Utama</div>
+            <div class="form-grid">
+               <div class="field field--full">
+                  <label>Skema</label>
+                  <?php if($proj != ""): ?>
+                     <input name="ppm_project" type="hidden" value="<?= htmlspecialchars($proj, ENT_QUOTES, 'UTF-8') ?>">
+                     <div class="field-static"><?= htmlspecialchars($nameproj, ENT_QUOTES, 'UTF-8') ?></div>
+                  <?php else: ?>
+                     <select class="form-select" name="ppm_project"><?= $opt_project ?></select>
+                  <?php endif; ?>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_judul">Judul</label>
+                  <textarea class="form-control" id="ppm_judul" name="ppm_judul" rows="2"></textarea>
+               </div>
+            </div>
+         </section>
+
+         <section class="form-section">
+            <div class="form-section__title"><i class="bi bi-person-badge"></i> Data Ketua</div>
+            <div class="form-grid">
+               <div class="field">
+                  <label>Ketua</label>
+                  <?php if($type_user == "Dosen"): ?>
+                     <?php
+                     $id_dosen = dosen_name_from_userid($conn, $opr);
+                     $prodi_id = get_user_prodi($conn, $opr);
+                     $d_nidn = dosen_nidn_from_userid($conn, $opr);
+                     $nama_dosen = dosen_name($conn, $id_dosen);
+                     list($jabat, $sts, $ahli) = explode(";", dosen_atribut($conn, $id_dosen));
+                     $ahli_value = $ahli;
+                     $nama_prodi = prodi_name($conn, $prodi_id);
+                     ?>
+                     <input type="hidden" name="ppm_ketua_code" value="<?= htmlspecialchars($id_dosen, ENT_QUOTES, 'UTF-8') ?>">
+                     <div class="field-static"><?= htmlspecialchars($nama_dosen, ENT_QUOTES, 'UTF-8') ?></div>
+                  <?php elseif($type_user == "admin"): ?>
+                     <?php $optdosen = opt_dosen($conn, ""); ?>
+                     <select class="form-select" name="ppm_ketua_code"><?= $optdosen ?></select>
+                  <?php endif; ?>
+               </div>
+               <div class="field">
+                  <label for="ppm_ketua_nidn">NIDN</label>
+                  <input class="form-control" id="ppm_ketua_nidn" type="text" name="ppm_ketua_nidn" value="<?= htmlspecialchars($type_user == "Dosen" ? $d_nidn : '', ENT_QUOTES, 'UTF-8') ?>">
+               </div>
+               <div class="field">
+                  <label>Program Studi</label>
+                  <?php if($type_user == "Dosen"): ?>
+                     <input type="hidden" name="ppm_prodi" value="<?= htmlspecialchars($prodi_id, ENT_QUOTES, 'UTF-8') ?>">
+                     <div class="field-static"><?= htmlspecialchars($nama_prodi, ENT_QUOTES, 'UTF-8') ?></div>
+                  <?php elseif($type_user == "admin"): ?>
+                     <?php $optprodi = opt_prodi($conn, ""); ?>
+                     <select class="form-select" name="ppm_prodi"><?= $optprodi ?></select>
+                  <?php endif; ?>
+               </div>
+               <div class="field">
+                  <label for="ppm_fakultas">Fakultas</label>
+                  <select class="form-select" id="ppm_fakultas" name="ppm_fakultas"><?= $optfakultas ?></select>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_keahlian">Keahlian</label>
+                  <textarea class="form-control" id="ppm_keahlian" name="ppm_keahlian" rows="3"><?= htmlspecialchars($ahli_value, ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+            </div>
+         </section>
+
+         <section class="form-section">
+            <div class="form-section__title"><i class="bi bi-journal-text"></i> Data Proposal</div>
+            <div class="form-grid">
+               <div class="field field--full">
+                  <label for="ppm_ringkasan">Ringkasan <span class="required">*</span></label>
+                  <textarea class="form-control" id="ppm_ringkasan" name="ppm_ringkasan" rows="3" required></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_katakunci">Kata Kunci <span class="required">*</span></label>
+                  <textarea class="form-control" id="ppm_katakunci" name="ppm_katakunci" rows="2" required></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_pendahuluan">Pendahuluan <span class="required">*</span></label>
+                  <textarea class="form-control" id="ppm_pendahuluan" name="ppm_pendahuluan" rows="6" maxlength="1000" required></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_permasalahan">Permasalahan (Khusus PKM)</label>
+                  <textarea class="form-control" id="ppm_permasalahan" name="ppm_permasalahan" rows="4" maxlength="500"></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_solusi">Solusi (Khusus PKM)</label>
+                  <textarea class="form-control" id="ppm_solusi" name="ppm_solusi" rows="4" maxlength="1500"></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_metode">Metode <span class="required">*</span></label>
+                  <textarea class="form-control" id="ppm_metode" name="ppm_metode" rows="5" maxlength="1500" required></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_gmbripteks">Gambaran IPTEKS (Khusus PKM)</label>
+                  <textarea class="form-control" id="ppm_gmbripteks" name="ppm_gmbripteks" rows="4" maxlength="500"></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_dafpus">Daftar Pustaka <span class="required">*</span></label>
+                  <textarea class="form-control" id="ppm_dafpus" name="ppm_dafpus" rows="5" required></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_uploadfile">Upload File <span class="required">*</span></label>
+                  <div class="file-box">
+                     <input class="form-control" id="ppm_uploadfile" type="file" name="ppm_uploadfile" required>
+                     <div class="form-text">Ukuran file maksimal 20MB.</div>
+                  </div>
+               </div>
+            </div>
+         </section>
+      </div>
+      <input type="hidden" name="proc" value="add_handler">
+      <input type="hidden" name="asal" value="<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>">
+      <div class="form-actions form-actions--split">
+         <span class="form-actions__note"><i class="bi bi-info-circle"></i> Field bertanda * wajib diisi.</span>
+         <div class="d-flex gap-2">
+            <button class="btn btn-light" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">Batal</button>
+            <button class="btn btn-primary btn-icon" type="submit" name="submit" value="Save">
+               <i class="bi bi-check-lg"></i> Simpan
+            </button>
+         </div>
+      </div>
+   </form>
+</div>
+<?php
+}
 //-------- Add Handler -------------------------- 
-if($proc == "add_handler") { 
-   print "<center>Saving ....<br>\n";
-   //--------------------
-   $pathfile1 ="";
+if($proc == "add_handler") {
+   ob_start();
+   $pathfile1 = "";
    $ufile_name = $_FILES["ppm_uploadfile"]["name"];
    if ($ufile_name != "") {
       $time_tag = date(".dmY.His");
-      // cek extention sebelum ditambah tanggal
-      $file_result ="";
+      $file_result = "";
       $nf = explode(".", $ufile_name);
       $akhir = count($nf);
-      for($i=0;$i<$akhir;$i++) {        
+      for($i=0; $i<$akhir; $i++) {
          if($i == $akhir-1) {
-           $file_result .= $time_tag;          
-         }  
-         if($i== 0)  $file_result .= "$nf[$i]";
-         else $file_result .= ".$nf[$i]";
+           $file_result .= $time_tag;
+         }
+         if($i == 0) {
+            $file_result .= "$nf[$i]";
+         } else {
+            $file_result .= ".$nf[$i]";
+         }
       }
       $pathfile1 = "doc_archives/$file_result";
-      move_uploaded_file($_FILES["ppm_uploadfile"]["tmp_name"],$pathfile1);
-      print "Upload $ufile_name successfully<br>\n";
-   } 
-   //-----------------
-   $nama_dosen=dosen_name($conn,$_POST['ppm_ketua_code']);
+      move_uploaded_file($_FILES["ppm_uploadfile"]["tmp_name"], $pathfile1);
+   }
+   $nama_dosen = dosen_name($conn, $_POST['ppm_ketua_code']);
    $kode = generate_unik_ppm_code($conn);
-   add_data ($conn,$_POST['ppm_seqn'],$_POST['ppm_project'],$kode,$nama_dosen,$_POST['ppm_ketua_code'],$_POST['ppm_ketua_nidn'],$_POST['ppm_prodi'],$_POST['ppm_fakultas'],$_POST['ppm_keahlian'],$_POST['ppm_judul'],$_POST['ppm_ringkasan'],$_POST['ppm_katakunci'],$_POST['ppm_pendahuluan'],$_POST['ppm_permasalahan'],$_POST['ppm_solusi'],$_POST['ppm_metode'],$_POST['ppm_gmbripteks'],$_POST['ppm_dafpus'],$pathfile1,$_POST['ppm_status'],$_POST['ppm_timestamp'],$opr);
-   $asal = $_REQUEST['asal'] ?? '';
-   print "<br><a href=\"$asal\"><input type=\"button\" name=proc1 value=\"Close\"></a>\n"; 
- }    
+   add_data($conn, $_POST['ppm_seqn'], $_POST['ppm_project'], $kode, $nama_dosen, $_POST['ppm_ketua_code'], $_POST['ppm_ketua_nidn'], $_POST['ppm_prodi'], $_POST['ppm_fakultas'], $_POST['ppm_keahlian'], $_POST['ppm_judul'], $_POST['ppm_ringkasan'], $_POST['ppm_katakunci'], $_POST['ppm_pendahuluan'], $_POST['ppm_permasalahan'], $_POST['ppm_solusi'], $_POST['ppm_metode'], $_POST['ppm_gmbripteks'], $_POST['ppm_dafpus'], $pathfile1, $_POST['ppm_status'], $_POST['ppm_timestamp'], $opr);
+   $feedback = ob_get_clean();
+   $ok = strpos($feedback, "Save OK") !== false;
+   $asal_value = $_REQUEST['asal'] ?? '';
+?>
+<div class="result-card surface-card">
+   <div class="result-card__icon <?= $ok ? '' : 'result-card__icon--danger' ?>">
+      <i class="bi <?= $ok ? 'bi-check2-circle' : 'bi-x-circle' ?>"></i>
+   </div>
+   <h1><?= $ok ? 'Usulan berhasil disimpan' : 'Usulan gagal disimpan' ?></h1>
+   <p><?= $ok ? 'Data usulan baru telah ditambahkan ke sistem.' : 'Silakan periksa kembali data yang diisi atau hubungi administrator.' ?></p>
+   <div class="result-card__actions">
+      <button class="btn btn-primary" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">Tutup</button>
+   </div>
+</div>
+<?php
+}
 //-------- Edit Handler -------------------------- 
-if($proc == "edit_handler") { 
-   print "<center>Updating ....<br>\n"; 
-   $id = $_REQUEST['id']; 
-   //-------------------------
-   $pathfile1 ="";
+if($proc == "edit_handler") {
+   ob_start();
+   $id = $_REQUEST['id'];
+   $pathfile1 = "";
    $ufile_name = $_FILES["ppm_uploadfile"]["name"];
    if ($ufile_name != "") {
       $time_tag = date(".dmY.His");
-      // cek extention sebelum ditambah tanggal
-      $file_result ="";
+      $file_result = "";
       $nf = explode(".", $ufile_name);
       $akhir = count($nf);
-      for($i=0;$i<$akhir;$i++) {        
+      for($i=0; $i<$akhir; $i++) {
          if($i == $akhir-1) {
-           $file_result .= $time_tag;          
-         }  
-         if($i== 0)  $file_result .= "$nf[$i]";
-         else $file_result .= ".$nf[$i]";
+           $file_result .= $time_tag;
+         }
+         if($i == 0) {
+            $file_result .= "$nf[$i]";
+         } else {
+            $file_result .= ".$nf[$i]";
+         }
       }
-   
-      //echo "$file_result";
       $pathfile1 = "doc_archives/$file_result";
-      move_uploaded_file($_FILES["ppm_uploadfile"]["tmp_name"],$pathfile1);
-      print "Upload $ufile_name successfully<br>\n";
+      move_uploaded_file($_FILES["ppm_uploadfile"]["tmp_name"], $pathfile1);
       if($_REQUEST["doc_attach"] == "add") {
-          $pathfile1=$_REQUEST["ppm_uploadfile_orig"].";".$pathfile1;
+          $pathfile1 = $_REQUEST["ppm_uploadfile_orig"] . ";" . $pathfile1;
+      }
+   } else {
+      $pathfile1 = $_REQUEST["ppm_uploadfile_orig"];
+   }
+   $nama_dosen = dosen_name($conn, $_POST['ppm_ketua_code']);
+   edit_data($conn, $_POST['ppm_seqn'], $_POST['ppm_project'], $kode, $nama_dosen, $_POST['ppm_ketua_code'], $_POST['ppm_ketua_nidn'], $_POST['ppm_prodi'], $_POST['ppm_fakultas'], $_POST['ppm_keahlian'], $_POST['ppm_judul'], $_POST['ppm_ringkasan'], $_POST['ppm_katakunci'], $_POST['ppm_pendahuluan'], $_POST['ppm_permasalahan'], $_POST['ppm_solusi'], $_POST['ppm_metode'], $_POST['ppm_gmbripteks'], $_POST['ppm_dafpus'], $pathfile1, $_POST['ppm_status'], $_POST['ppm_timestamp'], $opr);
+   $feedback = ob_get_clean();
+   $ok = strpos($feedback, "OK.") !== false && strpos($feedback, "Fail !") === false;
+   $asal_value = $_REQUEST['asal'] ?? '';
+?>
+<div class="result-card surface-card">
+   <div class="result-card__icon <?= $ok ? '' : 'result-card__icon--danger' ?>">
+      <i class="bi <?= $ok ? 'bi-check2-circle' : 'bi-x-circle' ?>"></i>
+   </div>
+   <h1><?= $ok ? 'Usulan berhasil diperbarui' : 'Usulan gagal diperbarui' ?></h1>
+   <p><?= $ok ? 'Perubahan data usulan telah disimpan.' : 'Silakan periksa kembali data yang diisi atau hubungi administrator.' ?></p>
+   <div class="result-card__actions">
+      <button class="btn btn-primary" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">Tutup</button>
+   </div>
+</div>
+<?php
+}
+//-------- Edit Form -------------------------- 
+if($proc == "edit") {
+   $id = $_REQUEST['id'];
+   $cmd_sql = "SELECT * from ppm  where ppm_seqn ='$id' ";
+   $asal_value = $_REQUEST['asal'] ?? '';
+   $awal_value = $_REQUEST['awal'] ?? '';
+
+   if ($hasil = $conn->query($cmd_sql)) {
+      while($data = $hasil->fetch_assoc()) {
+         $opt_project = get_projectid_option2($conn, $data['ppm_project']);
+         $optdosen = opt_dosen($conn, $data['ppm_ketua_code']);
+         $optprodi = opt_prodi($conn, $data['ppm_prodi']);
+         $optfakultas = opt_fakultas($conn, $data['ppm_fakultas']);
+         $file_value = $data['ppm_uploadfile'];
+?>
+<div class="form-card surface-card">
+   <div class="form-card__header">
+      <div>
+         <div class="eyebrow"><i class="bi bi-pencil-square"></i> Edit Usulan</div>
+         <h1>Edit Usulan Penelitian/Pengabdian</h1>
+         <p>Perbarui data usulan dan dokumen yang diperlukan.</p>
+      </div>
+      <button class="btn btn-light" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">
+         <i class="bi bi-x-lg"></i>
+      </button>
+   </div>
+   <form action="<?= htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') ?>" method="post" enctype="multipart/form-data">
+      <div class="form-card__body">
+         <input type="hidden" name="ppm_seqn" value="<?= htmlspecialchars($data['ppm_seqn'], ENT_QUOTES, 'UTF-8') ?>">
+
+         <section class="form-section">
+            <div class="form-section__title"><i class="bi bi-diagram-3"></i> Data Utama</div>
+            <div class="form-grid">
+               <div class="field">
+                  <label for="ppm_project">Sumber / Skema</label>
+                  <select class="form-select" id="ppm_project" name="ppm_project"><?= $opt_project ?></select>
+               </div>
+               <div class="field">
+                  <label for="ppm_id">ID</label>
+                  <input class="form-control" id="ppm_id" type="text" name="ppm_id" value="<?= htmlspecialchars($data['ppm_id'], ENT_QUOTES, 'UTF-8') ?>" readonly>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_judul">Judul</label>
+                  <textarea class="form-control" id="ppm_judul" name="ppm_judul" rows="3"><?= htmlspecialchars($data['ppm_judul'], ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+            </div>
+         </section>
+
+         <section class="form-section">
+            <div class="form-section__title"><i class="bi bi-person-badge"></i> Data Ketua</div>
+            <div class="form-grid">
+               <div class="field">
+                  <label for="ppm_ketua_code">Ketua</label>
+                  <select class="form-select" id="ppm_ketua_code" name="ppm_ketua_code"><?= $optdosen ?></select>
+               </div>
+               <div class="field">
+                  <label for="ppm_ketua_nidn">NIDN</label>
+                  <input class="form-control" id="ppm_ketua_nidn" type="text" name="ppm_ketua_nidn" value="<?= htmlspecialchars($data['ppm_ketua_nidn'], ENT_QUOTES, 'UTF-8') ?>">
+               </div>
+               <div class="field">
+                  <label for="ppm_prodi">Program Studi</label>
+                  <select class="form-select" id="ppm_prodi" name="ppm_prodi"><?= $optprodi ?></select>
+               </div>
+               <div class="field">
+                  <label for="ppm_fakultas">Fakultas</label>
+                  <select class="form-select" id="ppm_fakultas" name="ppm_fakultas"><?= $optfakultas ?></select>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_keahlian">Keahlian</label>
+                  <textarea class="form-control" id="ppm_keahlian" name="ppm_keahlian" rows="3"><?= htmlspecialchars($data['ppm_keahlian'], ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+            </div>
+         </section>
+
+         <section class="form-section">
+            <div class="form-section__title"><i class="bi bi-journal-text"></i> Data Proposal</div>
+            <div class="form-grid">
+               <div class="field field--full">
+                  <label for="ppm_ringkasan">Ringkasan</label>
+                  <textarea class="form-control" id="ppm_ringkasan" name="ppm_ringkasan" rows="3"><?= htmlspecialchars($data['ppm_ringkasan'], ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_katakunci">Kata Kunci</label>
+                  <textarea class="form-control" id="ppm_katakunci" name="ppm_katakunci" rows="2"><?= htmlspecialchars($data['ppm_katakunci'], ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_pendahuluan">Pendahuluan</label>
+                  <textarea class="form-control" id="ppm_pendahuluan" name="ppm_pendahuluan" rows="6" maxlength="1000"><?= htmlspecialchars($data['ppm_pendahuluan'], ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_permasalahan">Permasalahan (Khusus PKM)</label>
+                  <textarea class="form-control" id="ppm_permasalahan" name="ppm_permasalahan" rows="4" maxlength="500"><?= htmlspecialchars($data['ppm_permasalahan'], ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_solusi">Solusi (Khusus PKM)</label>
+                  <textarea class="form-control" id="ppm_solusi" name="ppm_solusi" rows="4" maxlength="1500"><?= htmlspecialchars($data['ppm_solusi'], ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_metode">Metode</label>
+                  <textarea class="form-control" id="ppm_metode" name="ppm_metode" rows="5" maxlength="1500"><?= htmlspecialchars($data['ppm_metode'], ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_gmbripteks">Gambaran IPTEKS (Khusus PKM)</label>
+                  <textarea class="form-control" id="ppm_gmbripteks" name="ppm_gmbripteks" rows="4" maxlength="500"><?= htmlspecialchars($data['ppm_gmbripteks'], ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+               <div class="field field--full">
+                  <label for="ppm_dafpus">Daftar Pustaka</label>
+                  <textarea class="form-control" id="ppm_dafpus" name="ppm_dafpus" rows="5"><?= htmlspecialchars($data['ppm_dafpus'], ENT_QUOTES, 'UTF-8') ?></textarea>
+               </div>
+            </div>
+         </section>
+
+         <section class="form-section">
+            <div class="form-section__title"><i class="bi bi-paperclip"></i> Berkas dan Status</div>
+            <div class="form-grid">
+               <div class="field field--full">
+                  <label for="ppm_uploadfile">File</label>
+                  <div class="file-box">
+                     <?php if($file_value == ""): ?>
+                        <div class="doc-empty mb-2">Belum ada dokumen terlampir.</div>
+                     <?php else: ?>
+                        <input type="hidden" name="ppm_uploadfile_orig" value="<?= htmlspecialchars($file_value, ENT_QUOTES, 'UTF-8') ?>">
+                        <div class="file-box__list">
+                           <?php foreach (explode(";", $file_value) as $file_item): ?>
+                              <div class="file-box__item">
+                                 <i class="bi bi-file-earmark-arrow-down"></i>
+                                 <a href="<?= htmlspecialchars($file_item, ENT_QUOTES, 'UTF-8') ?>" target="_blank">
+                                    <?= htmlspecialchars(basename($file_item), ENT_QUOTES, 'UTF-8') ?>
+                                 </a>
+                              </div>
+                           <?php endforeach; ?>
+                        </div>
+                        <div class="file-options">
+                           <label><input class="form-check-input" type="radio" name="doc_attach" value="add" checked> Tambah</label>
+                           <label><input class="form-check-input" type="radio" name="doc_attach" value="change"> Ganti</label>
+                        </div>
+                     <?php endif; ?>
+                     <input class="form-control" id="ppm_uploadfile" type="file" name="ppm_uploadfile">
+                     <div class="form-text">Ukuran file maksimal 20MB.</div>
+                  </div>
+               </div>
+               <div class="field">
+                  <label for="ppm_status">Status</label>
+                  <input class="form-control" id="ppm_status" type="text" name="ppm_status" value="<?= htmlspecialchars($data['ppm_status'], ENT_QUOTES, 'UTF-8') ?>">
+               </div>
+            </div>
+         </section>
+      </div>
+      <input type="hidden" name="proc" value="edit_handler">
+      <input type="hidden" name="id" value="<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>">
+      <input type="hidden" name="awal" value="<?= htmlspecialchars($awal_value, ENT_QUOTES, 'UTF-8') ?>">
+      <div class="form-actions form-actions--split">
+         <span class="form-actions__note"><i class="bi bi-clock-history"></i> Perubahan akan disimpan setelah tombol simpan ditekan.</span>
+         <div class="d-flex gap-2">
+            <button class="btn btn-light" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">Batal</button>
+            <button class="btn btn-primary btn-icon" type="submit" name="submit" value="Save">
+               <i class="bi bi-check-lg"></i> Simpan
+            </button>
+         </div>
+      </div>
+   </form>
+</div>
+<?php
       }
    }
-   else {
-     $pathfile1 = $_REQUEST["ppm_uploadfile_orig"];
-   }
-   //-------------------------
-   $nama_dosen=dosen_name($conn,$_POST['ppm_ketua_code']);
-   edit_data ($conn,$_POST['ppm_seqn'],$_POST['ppm_project'],$kode,$nama_dosen,$_POST['ppm_ketua_code'],$_POST['ppm_ketua_nidn'],$_POST['ppm_prodi'],$_POST['ppm_fakultas'],$_POST['ppm_keahlian'],$_POST['ppm_judul'],$_POST['ppm_ringkasan'],$_POST['ppm_katakunci'],$_POST['ppm_pendahuluan'],$_POST['ppm_permasalahan'],$_POST['ppm_solusi'],$_POST['ppm_metode'],$_POST['ppm_gmbripteks'],$_POST['ppm_dafpus'],$pathfile1,$_POST['ppm_status'],$_POST['ppm_timestamp'],$opr);
-   $asal = $_REQUEST['asal'] ?? '';
-   $asal .= "?awal".$_REQUEST['awal'];  
-   print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
- }    
-//-------- Edit Form -------------------------- 
-if($proc == "edit") { 
-     $id = $_REQUEST['id']; 
-     $cmd_sql = "SELECT * from ppm  where ppm_seqn ='$id' ";    
-         print "<center><font size=4 face=\"arial\"><b> Edit Usulan  Penelitian/Pengabdian</b></font><br><br>\n";   
-         print "<form action=\"$_SERVER[PHP_SELF]\" method=\"post\" ENCTYPE=\"multipart/form-data\">\n";   
-         print "<table border=1 style=\"border-collapse:collapse\" cellpadding=3>\n";   
-     if ($hasil = $conn->query($cmd_sql)) { 
-     while($data = $hasil->fetch_assoc()) {  
-         $isi = $data['ppm_seqn']; 
-         //print "<tr><td><font face=\"arial\" size=2 ><b>ppm_seqn</b></font></td>"; 
-         print "<input type=\"hidden\" name=\"ppm_seqn\" value=\"$isi\" >\n"; 
-         $isi = $data['ppm_project']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>Sumber</b></font></td>"; 
-         $opt_project=get_projectid_option2($conn,$data['ppm_project']);
-         print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_project\" >$opt_project</select></td></tr>\n"; 
-         $isi = $data['ppm_id']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ID</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_id\" value=\"$isi\" READONLY></td></tr>\n"; 
-         $isi = $data['ppm_ketua']; 
-         $optdosen=opt_dosen($conn,$data['ppm_ketua_code']);
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_ketua</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_ketua_code\" >$optdosen</select></td></tr>\n"; 
-         $isi = $data['ppm_ketua_code']; 
-         //print "<tr><td><font face=\"arial\" size=2 ><b>ppm_ketua_code</b></font></td>"; 
-         //print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ketua_code\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_ketua_nidn']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>NIDN</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ketua_nidn\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_prodi']; 
-         $optprodi = opt_prodi($conn,$data['ppm_prodi']);
-         print "<tr><td><font face=\"arial\" size=2 ><b>Program Studi</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_prodi\">$optprodi</select></td></tr>\n"; 
-         $isi = $data['ppm_fakultas']; 
-         $optfakultas=opt_fakultas($conn,$data['ppm_fakultas']);
-         print "<tr><td><font face=\"arial\" size=2 ><b>Fakultas</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_fakultas\"  >$optfakultas</select></td></tr>\n"; 
-         $isi = $data['ppm_keahlian']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Keahlian</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_keahlian\" cols=\"100\" rows=\"3\" >$isi</textarea></td></tr>\n"; 
-         $isi = $data['ppm_judul']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Judul</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_judul\" cols=\"100\" rows=\"3\" >$isi</textarea></td></tr>\n"; 
-         $isi = $data['ppm_ringkasan']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Ringkasan</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_ringkasan\" cols=\"100\" rows=\"3\" >$isi</textarea></td></tr>\n"; 
-         $isi = $data['ppm_katakunci']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Kata Kunci</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_katakunci\" cols=\"100\" rows=\"3\" >$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_pendahuluan']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Pendahuluan</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_pendahuluan\" cols=\"100\" rows=\"10\" maxlength=\"1000\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_permasalahan']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Permasalahan (Khusus PKM)</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_permasalahan\" cols=\"100\" rows=\"10\" maxlength=\"500\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_solusi']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Solusi (Khusus PKM)</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_solusi\" cols=\"100\" rows=\"10\" maxlength=\"1500\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_metode']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Metode</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_metode\" cols=\"100\" rows=\"10\" maxlength=\"1500\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_gmbripteks']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Gambaran Ipteks (khusus PKM)</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_gmbripteks\" cols=\"100\" rows=\"10\" maxlength=\"500\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_dafpus']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Daftar Pustaka</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_dafpus\" cols=\"100\" rows=\"10\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_uploadfile']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>File</b></font></td><td bgcolor=\"#ffffc6\">"; 
-         if($isi == "") {
-             print "-- No file Document --<br>";
-         }
-         else {
-             print "<input type=\"hidden\" name=\"ppm_uploadfile_orig\" value=\"$isi\" size=\"30\"> \n";
-             $a=explode (";", $isi);
-             //print "<table border=0 width=\"100%\"><tr>";
-             print "<font size=\"2\">";
-             $i=0;
-             foreach ($a as $nilai) {
-                 $i++;
-                 //print "$i. $nilai<br>";
-                 print "$i.<a href=\"$nilai\"><img src=\"images/attachment-icon.png\" width=\"25\"></a> ($nilai)<br>";
-             }
-             print "<input type=\"radio\" name=\"doc_attach\" value=\"add\" Checked >Tambah&nbsp;\n";
-             print "<input type=\"radio\" name=\"doc_attach\" value=\"change\"  >Ganti&nbsp;\n";
-         } 
- 
-         print "<input type=\"FILE\" name=\"ppm_uploadfile\" value=\"$isi\" ><font face=\"arial\" size=2>not more than 20MB</font></td></tr>\n"; 
-         $isi = $data['ppm_status']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Status</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_status\" value=\"$isi\" size= 2></td></tr>\n"; 
-         $isi = $data['ppm_timestamp']; 
-         //print "<tr><td><font face=\"arial\" size=2 ><b>ppm_timestamp</b></font></td>"; 
-         //print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_timestamp\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_opr']; 
-         //print "<tr><td><font face=\"arial\" size=2 ><b>ppm_opr</b></font></td>"; 
-         //print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_opr\" value=\"$isi\" ></td></tr>\n"; 
-         print "<input type=\"hidden\" name=\"proc\" value=\"edit_handler\">"; 
-         print "<input type=\"hidden\" name=\"id\" value=\"$id\">"; 
-         print "<input type=\"hidden\" name=\"awal\" value=\"$_REQUEST[awal]\">"; 
-         print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Save\">\n"; 
-      }   
-    }   
-      $asal = $_REQUEST['asal'] ?? '';
-      $asal .= "?awal=".$_REQUEST['awal']; 
-      print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
-         print "</td></tr>\n"; 
-         print "</table></form></center>\n";  
- }    
+}
 //-------- Delete Form -------------------------- 
-if($proc == "delete") { 
-     $id = $_REQUEST['id']; 
-     $cmd_sql = "SELECT * from ppm  where ppm_seqn ='$id' ";    
-         print "<center><font size=4 face=\"arial\"><b> Delete This Item !</blink>, Are you sure? </b></b></font><br><br>\n";   
-         print "<form action=\"$_SERVER[PHP_SELF]\" method=\"post\">\n";   
-         print "<table border=1 style=\"border-collapse:collapse\" cellpadding=3>\n";   
-     if ($hasil = $conn->query($cmd_sql)) { 
-     while($data = $hasil->fetch_assoc()) {  
-         $isi = $data['ppm_seqn']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_seqn</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_seqn\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_project']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_project</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_project\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_id']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_id</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_id\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_ketua']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_ketua</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ketua\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_ketua_code']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_ketua_code</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ketua_code\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_ketua_nidn']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_ketua_nidn</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ketua_nidn\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_prodi']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_prodi</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_prodi\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_fakultas']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_fakultas</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_fakultas\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_keahlian']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_keahlian</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_keahlian\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_judul']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_judul</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_judul\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_ringkasan']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_ringkasan</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ringkasan\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_katakunci']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_katakunci</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_katakunci\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_pendahuluan']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Pendahuluan</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_pendahuluan\" value=\"$isi\" ></td></tr>\n";  
-         $isi = $data['ppm_permasalahan']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Permasalahan (Khusus PKM)</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_permasalahan\" value=\"$isi\" ></td></tr>\n";  
-         $isi = $data['ppm_solusi']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Solusi (Khusus PKM)</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_solusi\" value=\"$isi\" ></td></tr>\n";  
-         $isi = $data['ppm_metode']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Metode</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_metode\" value=\"$isi\" ></td></tr>\n";  
-         $isi = $data['ppm_gmbripteks']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Gambaran Ipteks (khusus PKM)</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_gmbripteks\" value=\"$isi\" ></td></tr>\n";  
-         $isi = $data['ppm_dafpus']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Daftar Pustaka</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_dafpus\" value=\"$isi\" ></td></tr>\n";  
-         $isi = $data['ppm_uploadfile']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_uploadfile</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_uploadfile\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_status']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_status</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_status\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_timestamp']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_timestamp</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_timestamp\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_opr']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_opr</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_opr\" value=\"$isi\" ></td></tr>\n"; 
-         print "<input type=\"hidden\" name=\"proc\" value=\"delete_handler\">"; 
-         print "<input type=\"hidden\" name=\"id\" value=\"$id\">"; 
-         print "<input type=\"hidden\" name=\"awal\" value=\"$_REQUEST[awal]\">"; 
-         print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"DELETE\"> \n"; 
-      }   
-    }   
-      $asal = $_REQUEST['asal'] ?? '';
-      $asal .= "?awal=".$_REQUEST['awal']; 
-      print "<input type=\"button\" name=proc1 value=\"Cancel\" onClick='tutupWindow(\"$asal\")'>\n"; 
-         print "</td></tr>\n"; 
-         print "</table></form></center>\n";  
- }    
+if($proc == "delete") {
+   $id = $_REQUEST['id'];
+   $cmd_sql = "SELECT * from ppm  where ppm_seqn ='$id' ";
+   $asal_value = $_REQUEST['asal'] ?? '';
+   $awal_value = $_REQUEST['awal'] ?? '';
+
+   if ($hasil = $conn->query($cmd_sql)) {
+      while($data = $hasil->fetch_assoc()) {
+?>
+<div class="form-card surface-card">
+   <div class="form-card__header">
+      <div>
+         <div class="eyebrow"><i class="bi bi-trash"></i> Hapus Usulan</div>
+         <h1>Hapus Usulan</h1>
+         <p>Data yang dihapus tidak dapat dikembalikan.</p>
+      </div>
+      <button class="btn btn-light" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">
+         <i class="bi bi-x-lg"></i>
+      </button>
+   </div>
+   <form action="<?= htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') ?>" method="post">
+      <input type="hidden" name="id" value="<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>">
+      <input type="hidden" name="ppm_seqn" value="<?= htmlspecialchars($data['ppm_seqn'], ENT_QUOTES, 'UTF-8') ?>">
+      <input type="hidden" name="awal" value="<?= htmlspecialchars($awal_value, ENT_QUOTES, 'UTF-8') ?>">
+      <input type="hidden" name="asal" value="<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>">
+      <input type="hidden" name="proc" value="delete_handler">
+      <div class="form-card__body">
+         <div class="result-card" style="margin: 0; max-width: none; text-align: left;">
+            <div class="result-card__icon result-card__icon--danger"><i class="bi bi-exclamation-triangle"></i></div>
+            <h1>Hapus usulan ini?</h1>
+            <p>Tindakan ini akan menghapus data usulan secara permanen.</p>
+            <div class="form-grid">
+               <div class="field">
+                  <label>ID Usulan</label>
+                  <div class="field-static"><?= htmlspecialchars($data['ppm_id'], ENT_QUOTES, 'UTF-8') ?></div>
+               </div>
+               <div class="field">
+                  <label>Ketua</label>
+                  <div class="field-static"><?= htmlspecialchars($data['ppm_ketua'], ENT_QUOTES, 'UTF-8') ?></div>
+               </div>
+               <div class="field field--full">
+                  <label>Judul</label>
+                  <div class="field-static"><?= htmlspecialchars($data['ppm_judul'], ENT_QUOTES, 'UTF-8') ?></div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="form-actions">
+         <button class="btn btn-light" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">Batal</button>
+         <button class="btn btn-danger btn-icon" type="submit" name="submit" value="DELETE">
+            <i class="bi bi-trash"></i> Hapus Permanen
+         </button>
+      </div>
+   </form>
+</div>
+<?php
+      }
+   }
+}
 //-------- Delete Handler -------------------------- 
-if($proc == "delete_handler") { 
-   print "<center>DELETING ....<br>\n"; 
-   $id = $_REQUEST['id']; 
-   $cmd_sql ="DELETE FROM ppm   where ppm_seqn= '$id'";
-   if ($hasil = $conn->query($cmd_sql)) { 
-       print "OK. This item permanently DELETED.<br>"; 
-   } 
-   else {    
-      print "Fail ! $cmd_sql<br>";  
-   } 
-   $asal = $_REQUEST['asal'] ?? '';
-   $asal .= "?awal=".$_REQUEST['awal']; 
-   print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
- }    
+if($proc == "delete_handler") {
+   $id = $_REQUEST['id'];
+   $cmd_sql = "DELETE FROM ppm   where ppm_seqn= '$id'";
+   $ok = $conn->query($cmd_sql);
+   $asal_value = $_REQUEST['asal'] ?? '';
+?>
+<div class="result-card surface-card">
+   <div class="result-card__icon <?= $ok ? '' : 'result-card__icon--danger' ?>">
+      <i class="bi <?= $ok ? 'bi-check2-circle' : 'bi-x-circle' ?>"></i>
+   </div>
+   <h1><?= $ok ? 'Usulan berhasil dihapus' : 'Usulan gagal dihapus' ?></h1>
+   <p><?= $ok ? 'Data usulan telah dihapus secara permanen.' : 'Silakan coba kembali atau hubungi administrator.' ?></p>
+   <div class="result-card__actions">
+      <button class="btn btn-primary" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">Tutup</button>
+   </div>
+</div>
+<?php
+}
 //-------- Kirim -------------------------- 
-if($proc == "kirim") { 
-   //print "  <iframe  class=\"header\" src=\"ppm_member.php?mnatas=$mnatas\" style='border: none;'></iframe>\n"; 
-   $id = $_REQUEST['id']; 
-   $cmd_sql ="SELECT * FROM ppm   WHERE ppm_seqn= '$id'";
-   if ($hasil = $conn->query($cmd_sql)) { 
-         print "<center><font size=4 face=\"arial\"><b> KIRIM Proposal </b></font><br>\n";   
-         print "<font size=4 face=\"arial\"><b> Peringatan: Data yang sudah dikirim tidak dapat diubah lagi </b></font><br><br>\n";  
-         print "<form action=\"\" method=\"post\">\n";   
-         print "<table border=1 style=\"border-collapse:collapse\" cellpadding=3>\n";   
-      while($data = $hasil->fetch_assoc()) {  
-         $isi = $data['ppm_seqn'];  
-         //print "<tr><td><font face=\"arial\" size=2 ><b>ppm_seqn</b></font></td>"; 
-         print "<input type=\"hidden\" name=\"ppm_seqn\" value=\"$isi\" >\n"; 
-         $isi = $data['ppm_project']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>Sumber</b></font></td>"; 
-         $opt_project=get_projectid_option2($conn,$data['ppm_project']);
-         print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_project\" >$opt_project</select></td></tr>\n"; 
-         $isi = $data['ppm_id']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ID</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_id\" value=\"$isi\" READONLY></td></tr>\n"; 
-         $isi = $data['ppm_ketua']; 
-         $optdosen=opt_dosen($conn,$data['ppm_ketua_code']);
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_ketua</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_ketua_code\" >$optdosen</select></td></tr>\n"; 
-         $isi = $data['ppm_ketua_code']; 
-         //print "<tr><td><font face=\"arial\" size=2 ><b>ppm_ketua_code</b></font></td>"; 
-         //print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ketua_code\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_ketua_nidn']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>NIDN</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_ketua_nidn\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_prodi']; 
-         $optprodi = opt_prodi($conn,$data['ppm_prodi']);
-         print "<tr><td><font face=\"arial\" size=2 ><b>Program Studi</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_prodi\">$optprodi</select></td></tr>\n"; 
-         $isi = $data['ppm_fakultas']; 
-         $optfakultas=opt_fakultas($conn,$data['ppm_fakultas']);
-         print "<tr><td><font face=\"arial\" size=2 ><b>Fakultas</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><select name=\"ppm_fakultas\"  >$optfakultas</select></td></tr>\n"; 
-         $isi = $data['ppm_keahlian']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Keahlian</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_keahlian\" cols=\"100\" rows=\"3\" >$isi</textarea></td></tr>\n"; 
-         $isi = $data['ppm_judul']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Judul</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_judul\" cols=\"100\" rows=\"3\" >$isi</textarea></td></tr>\n"; 
-         $isi = $data['ppm_ringkasan']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Ringkasan</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_ringkasan\" cols=\"100\" rows=\"3\" >$isi</textarea></td></tr>\n"; 
-         $isi = $data['ppm_katakunci']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Kata Kunci</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_katakunci\" cols=\"100\" rows=\"3\" >$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_pendahuluan']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Pendahuluan</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_pendahuluan\" cols=\"100\" rows=\"10\" maxlength=\"1000\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_permasalahan']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Permasalahan (Khusus PKM)</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_permasalahan\" cols=\"100\" rows=\"10\" maxlength=\"500\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_solusi']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Solusi (Khusus PKM)</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_solusi\" cols=\"100\" rows=\"10\" maxlength=\"1500\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_metode']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Metode</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_metode\" cols=\"100\" rows=\"10\" maxlength=\"1500\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_gmbripteks']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Gambaran Ipteks (khusus PKM)</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_gmbripteks\" cols=\"100\" rows=\"10\" maxlength=\"500\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_dafpus']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Daftar Pustaka</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><textarea name=\"ppm_dafpus\" cols=\"100\" rows=\"10\">$isi</textarea></td></tr>\n";  
-         $isi = $data['ppm_uploadfile']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>File</b></font></td><td bgcolor=\"#ffffc6\">"; 
-         if($isi == "") {
-             print "-- No file Document --<br>";
-         }
-         else {
-             print "<input type=\"hidden\" name=\"ppm_uploadfile_orig\" value=\"$isi\" size=\"30\"> \n";
-             $a=explode (";", $isi);
-             //print "<table border=0 width=\"100%\"><tr>";
-             $i=0;
-             foreach ($a as $nilai) {
-                 $i++;
-                 //print "$i. $nilai<br>";
-                 print "$i.<a href=\"$nilai\"><img src=\"images/attachment-icon.png\" width=\"25\"></a> $nilai<br>";
-             }
-             print "<input type=\"radio\" name=\"doc_attach\" value=\"add\" Checked >Tambah&nbsp;\n";
-             print "<input type=\"radio\" name=\"doc_attach\" value=\"change\"  >Ganti&nbsp;\n";
-         } 
- 
-         print "<input type=\"FILE\" name=\"ppm_uploadfile\" value=\"$isi\" ><font face=\"arial\" size=2>not more than 20MB</font></td></tr>\n"; 
-         $isi = $data['ppm_status']; 
-         print "<tr><td valign=\"top\"><font face=\"arial\" size=2 ><b>Status</b></font></td>"; 
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_status\" value=\"$isi\" size= 2></td></tr>\n"; 
-         $isi = $data['ppm_timestamp']; 
-         //print "<tr><td><font face=\"arial\" size=2 ><b>ppm_timestamp</b></font></td>"; 
-         //print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_timestamp\" value=\"$isi\" ></td></tr>\n"; 
-         $isi = $data['ppm_opr']; 
-         print "<tr><td><font face=\"arial\" size=2 ><b>ppm_opr</b></font></td>";
-         print "<td bgcolor=\"#ffffc6\"><input type=\"text\" name=\"ppm_opr\" value=\"$isi\" readonly></td></tr>\n"; 
-         print "<input type=\"hidden\" name=\"proc\" value=\"kirim_handler\">"; 
-         print "<input type=\"hidden\" name=\"id\" value=\"$id\">"; 
-         print "<input type=\"hidden\" name=\"awal\" value=\"$_REQUEST[awal]\">"; 
-         print "<tr><td>&nbsp;</td><td bgcolor=\"#ffffc6\"> <input type=\"submit\" name=\"submit\" value=\"Kirim\">\n";
-          
-      }  
-     //print "  <iframe class=\"mainContent\" src=\"ppm_member.php?mnatas=$mnatas\" style='border: none;'></iframe>\n"; 
-    }   
-   else {    
-      print "Fail ! $cmd_sql<br>";  
-   } 
-      $asal = $_REQUEST['asal'] ?? '';
-      $asal .= "?awal=".$_REQUEST['awal']; 
-      print "&nbsp;&nbsp;<input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
-       print "</td></tr>\n"; 
-         print "</table></form></center>\n";
- }   
+if($proc == "kirim") {
+   $id = $_REQUEST['id'];
+   $cmd_sql = "SELECT * FROM ppm   WHERE ppm_seqn= '$id'";
+   $asal_value = $_REQUEST['asal'] ?? '';
+   $awal_value = $_REQUEST['awal'] ?? '';
+
+   if ($hasil = $conn->query($cmd_sql)) {
+      while($data = $hasil->fetch_assoc()) {
+         $sts = status_proposal($data['ppm_status']);
+?>
+<div class="form-card surface-card">
+   <div class="form-card__header">
+      <div>
+         <div class="eyebrow"><i class="bi bi-send"></i> Kirim Proposal</div>
+         <h1>Kirim Proposal</h1>
+         <p>Pastikan seluruh data dan dokumen sudah benar sebelum dikirim.</p>
+      </div>
+      <button class="btn btn-light" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">
+         <i class="bi bi-x-lg"></i>
+      </button>
+   </div>
+   <form action="" method="post">
+      <input type="hidden" name="id" value="<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>">
+      <input type="hidden" name="ppm_seqn" value="<?= htmlspecialchars($data['ppm_seqn'], ENT_QUOTES, 'UTF-8') ?>">
+      <input type="hidden" name="awal" value="<?= htmlspecialchars($awal_value, ENT_QUOTES, 'UTF-8') ?>">
+      <input type="hidden" name="asal" value="<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>">
+      <input type="hidden" name="proc" value="kirim_handler">
+      <div class="form-card__body">
+         <div class="alert alert-warning small mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle me-1"></i>
+            Data yang sudah dikirim tidak dapat diubah lagi.
+         </div>
+         <div class="form-grid">
+            <div class="field">
+               <label>ID Usulan</label>
+               <div class="field-static"><?= htmlspecialchars($data['ppm_id'], ENT_QUOTES, 'UTF-8') ?></div>
+            </div>
+            <div class="field">
+               <label>Status Saat Ini</label>
+               <div class="field-static"><?= htmlspecialchars($sts, ENT_QUOTES, 'UTF-8') ?></div>
+            </div>
+            <div class="field">
+               <label>Ketua</label>
+               <div class="field-static"><?= htmlspecialchars($data['ppm_ketua'], ENT_QUOTES, 'UTF-8') ?></div>
+            </div>
+            <div class="field">
+               <label>NIDN</label>
+               <div class="field-static"><?= htmlspecialchars($data['ppm_ketua_nidn'], ENT_QUOTES, 'UTF-8') ?></div>
+            </div>
+            <div class="field field--full">
+               <label>Judul</label>
+               <div class="field-static"><?= htmlspecialchars($data['ppm_judul'], ENT_QUOTES, 'UTF-8') ?></div>
+            </div>
+         </div>
+      </div>
+      <div class="form-actions">
+         <button class="btn btn-light" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">Batal</button>
+         <button class="btn btn-primary btn-icon" type="submit" name="submit" value="Kirim">
+            <i class="bi bi-send"></i> Kirim Proposal
+         </button>
+      </div>
+   </form>
+</div>
+<?php
+      }
+   } else {
+      print "Fail ! $cmd_sql<br>";
+   }
+}
 //-------- Kirim Handler -------------------------- 
-if($proc == "kirim_handler") { 
-   print "<center>KIRIM PROPOSAL ....<br>\n"; 
-   $id = $_REQUEST['id']; 
-   $cmd_sql ="UPDATE ppm SET ppm_status='2' where ppm_seqn= '$id'";
-   if ($hasil = $conn->query($cmd_sql)) { 
-       print "OK. Proposal sudah TERKIRIM.<br>"; 
-       print "<img src=\"images/transfer_file2.png\" width=\"100\" height=\"100\">&nbsp;&nbsp;";
-       print "<img src=\"images/jempol.png\" width=\"100\" height=\"100\"><br>";
-   } 
-   else {    
-      print "Fail ! $cmd_sql<br>";  
-      print "<img src=\"images/stop48.png\" width=\"100\" height=\"100\"><br>";
-   } 
-   $asal = $_REQUEST['asal'] ?? '';
-   $asal .= "?awal=".$_REQUEST['awal']; 
-   print "<br><input type=\"button\" name=proc1 value=\"Close\" onClick='tutupWindow(\"$asal\")'>\n"; 
- }  
+if($proc == "kirim_handler") {
+   $id = $_REQUEST['id'];
+   $cmd_sql = "UPDATE ppm SET ppm_status='2' where ppm_seqn= '$id'";
+   $ok = $conn->query($cmd_sql);
+   $asal_value = $_REQUEST['asal'] ?? '';
+?>
+<div class="result-card surface-card">
+   <div class="result-card__icon <?= $ok ? '' : 'result-card__icon--danger' ?>">
+      <i class="bi <?= $ok ? 'bi-send-check' : 'bi-x-circle' ?>"></i>
+   </div>
+   <h1><?= $ok ? 'Proposal berhasil dikirim' : 'Proposal gagal dikirim' ?></h1>
+   <p><?= $ok ? 'Proposal sudah dikirim dan tidak dapat diubah lagi.' : 'Silakan coba kembali atau hubungi administrator.' ?></p>
+   <div class="result-card__actions">
+      <button class="btn btn-primary" type="button" onclick="tutupWindow('<?= htmlspecialchars($asal_value, ENT_QUOTES, 'UTF-8') ?>')">Tutup</button>
+   </div>
+</div>
+<?php
+}
 //-------- Download in PDF Format -------------------------- 
 if($proc == "pdf") { 
     /** Error reporting */
@@ -913,177 +997,187 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM,$ACL) {
      $max= $data['tot'];
    } 
    $cmd_sql .= " ORDER BY ppm_project LIMIT $AWAL,$JUM"; 
-   print "<br><font size=4><b>Usulan Penelitian/Pengabdian</b></font><br> \n"; 
-   print "<table><tr><td>\n"; 
-// List filtered 
-   print "<form action=\"$_SERVER[PHP_SELF]\" method=\"POST\">\n"; 
-   print "<font size=3 face=\"arial\">Keyword &nbsp;<input type=\"text\" name=\"kyw\" size=10>&nbsp;&nbsp;&nbsp;"; 
-   $opt = opt_clientid($conn,$_REQUEST['filter']); 
-   print "<select name=\"filter\">$opt</select>\n ";  
-   print "<input type=\"submit\" name=\"qry\" value=\"Search\"> \n"; 
-   print "</form>\n"; 
-   print "</td><td>"; 
- // paging 
-  $next=$AWAL+$JUM; 
-  $prev=$AWAL-$JUM; 
-  if($prev < 0 ) $prev=0;
-  if($next >= $max ) {
-       $next=$AWAL; 
-       $sampai = $max; 
+   $filter_value = $filter ?? '';
+   $kyw_value = $kyw ?? '';
+   $next = $AWAL + $JUM;
+   $prev = $AWAL - $JUM;
+   if($prev < 0) {
+      $prev = 0;
    }
-   else { 
-       $sampai = $next; 
-   } 
-   print "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"; 
-   print "</td><td valign=\"top\"> \n"; 
-   print "<form action=\"$_SERVER[PHP_SELF]\" method=\"POST\">"; 
-   print "<input type=\"hidden\" name=\"awal\" value=\"$prev\">  \n";  
-   print "<input type=\"hidden\" name=\"filter\" value=\"$_REQUEST[filter]\">  \n"; 
-   print "<input type=\"hidden\" name=\"kyw\" value=\"$_REQUEST[kyw]\">\n"; 
-   print "<input type=\"submit\" name=\"qry\" value=\"<\">\n"; 
-   print "</form>\n";  
-   print "</td><td valign=\"top\">\n";  
-   $start = $AWAL+1;   
-   print "<font face=\"arial\">$start - $sampai from $max </arial>";  
-   print "</td><td>"; 
-   print "<form action=\"$_SERVER[PHP_SELF]\" method=\"POST\">";  
-   print "<input type=\"hidden\" name=\"awal\" value=\"$next\">  \n";   
-   print "<input type=\"hidden\" name=\"filter\" value=\"$_REQUEST[filter]\">  \n"; 
-   print "<input type=\"hidden\" name=\"kyw\" value=\"$_REQUEST[kyw]\">\n"; 
-   print "<input type=\"submit\" name=\"qry\" value=\">\">\n"; 
-   print "</form>\n"; 
-   print "</td></tr></table>\n";  
-   print "<table border=1 style=\"border-collapse:collapse\" cellpadding=\"5\"> \n"; 
-   print "<tr bgcolor=\"#ffffc6\"> "; 
-   print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>No</b></font></td>"; 
-   //print "<td align=\"center\"><font size=\"2\" face=\"arial\">Seqn</font></td>"; 
-   print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>Skema</b></font></td>"; 
-   //print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>PPM ID</b></font></td>"; 
-   print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>Ketua</b></font></td>"; 
-   //print "<td align=\"center\"><font size=\"2\" face=\"arial\">Ketua_code</font></td>"; 
-   print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>NIDN</b></font></td>"; 
-   print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>Program Studi</b></font></td>"; 
-   //print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>Fakultas</b></font></td>"; 
-   //print "<td align=\"center\"><font size=\"2\" face=\"arial\">Keahlian</font></td>"; 
-   print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>Judul</b></font></td>"; 
-   //print "<td align=\"center\"><font size=\"2\" face=\"arial\">Ringkasan</font></td>"; 
-   //print "<td align=\"center\"><font size=\"2\" face=\"arial\">Kata Kunci</font></td>"; 
-   print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>Usulan Dokumen</b></font></td>"; 
-   print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>Status</b></font></td>"; 
-   //print "<td align=\"center\"><font size=\"2\" face=\"arial\">Timestamp</font></td>"; 
-   //print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>Opr</b></font></td>"; 
-   print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>Action</b></font></td>"; 
-   print "<td align=\"center\"><font size=\"2\" face=\"arial\"><b>Kelengkapan</b></font></td>"; 
-   print "</tr>"; 
-   $no = $AWAL;   
-   $baris = 0;  
-  $hasil = $conn->query($cmd_sql);  
-   while($data = $hasil->fetch_assoc()) {  
-       $no++;  
-        if ($baris== 0) {  
-          $baris = 1;   
-            print "<tr onMouseOver=\"this.bgColor='gold';\" onMouseOut=\"this.bgColor='#FFFFFF';\" bgcolor=\"#FFFFFF\">";    
-         }  
-         else {   
-            $baris = 0;   
-             print "<tr onMouseOver=\"this.bgColor='gold';\" onMouseOut=\"this.bgColor='#F0F0F0';\" bgcolor=\"#F0F0F0\">";    
-          }    
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >$no</font></td>"; 
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_seqn]</font></td> \n";  
-     $nama_project=get_project_name2($conn,$data['ppm_project']);
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >$nama_project</font></td> \n";  
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_id]</font></td> \n";  
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_ketua]</font></td> \n";  
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_ketua_code]</font></td> \n";  
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_ketua_nidn]</font></td> \n"; 
-     $prodi = prodi_name($conn,$data['ppm_prodi']); 
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$prodi</font></td> \n";  
-     $fakultas = fakultas_name($conn,$data['ppm_fakultas']);
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >$prodi<br>$fakultas</font></td> \n";  
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_keahlian]</font></td> \n";  
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_judul]</font></td> \n";  
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_ringkasan]</font></td> \n";  
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_katakunci]</font></td> \n"; 
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_uploadfile]</font></td> \n";  
-     //-----------------
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >";
-     if($data['ppm_uploadfile'] != "") 
-     { 
-       $a=explode (";", $data['ppm_uploadfile']);
-       print "<table border=0 width=\"100%\"><tr>";
-       foreach ($a as $nilai) {
-        // ambil extension file
-        $nf = explode(".", $nilai);
-        $akhir = count($nf);
-        $extfile=$nf[$akhir-1];        
-        switch ($extfile) {
-           case "gif":
-           case "png":
-           case "jpeg":
-           case "jpg": print "<td><font size=2 face=\"arial\" ><a href=\"$nilai\" target=\"_new\"><img src=\"images/icon-image-128.png\" width=28><br>$extfile</a></font></td>";
-                       break;
-           case "mp3": print "<td><font size=2 face=\"arial\" ><a href=\"$nilai\" target=\"_new\"><img src=\"images/icon_mp3-128.png\" width=28><br>$extfile</a></font></td>";
-                       break;
-                       
-           case "pdf":
-                       print "<td><font size=2 face=\"arial\" ><a href=\"$nilai\" target=\"_new\"><img src=\"images/icon_pdf2.png\" width=28><br>$extfile</a></font></td>";
-                       break;
-           case "xlsx":
-           case "xls":
-                       print "<td><font size=2 face=\"arial\" ><a href=\"$nilai\" target=\"_new\"><img src=\"images/excel_2007_color.png\" width=28><br>$extfile</a></font></td>";
-                       break;
-           case "docx":
-           case "doc":
-                       print "<td><font size=2 face=\"arial\" ><a href=\"$nilai\" target=\"_new\"><img src=\"images/icon_word_2.png\" width=28><br>$extfile</a></font></td>";
-                       break;
-           default :
-                       print "<td><font size=2 face=\"arial\" ><a href=\"$nilai\" target=\"_new\"><img src=\"images/attachment-icon.png\" width=28><br>$extfile</a></font></td>";
-        }        
-     }
-     print "</tr></table>\n";
-     } else {
-        print "<font color=\"RED\">--no file--</font>";
-     }
-     print "</font></td> \n"; 
-     //-----------------
-     $sts = status_proposal($data['ppm_status']);
-     print "<td valign=\"top\" align=\"center\"><font size=2 face=\"arial\" ><b>$sts</b></font></td> \n";  
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_timestamp]</font></td> \n";  
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[ppm_opr]</font></td> \n";  
-     print "<td align=\"center\">";  
-     if($edit == 1 AND $data['ppm_status'] == 1) { 
-        print "<a href=\"javascript:editWindow('ppm.php?id=$data[ppm_seqn]&proc=edit&asal=ppm.php&awal=$AWAL')\">";  
-        print "<font face=\"arial\" size=2 >Edit</font></a><br> ";  
-     }    
-     if($view == 1) { 
-         print "<a href=\"ppm_view.php?id=$data[ppm_seqn]&proc=&asal=ppm.php&awal=$AWAL\">";  
-         print "<font face=\"arial\" size=2 >View</font></a><br> ";  
-     }    
-     if($delete == 1 AND $data['ppm_status'] == 1) { 
-         print "<a href=\"javascript:editWindow('ppm.php?id=$data[ppm_seqn]&proc=delete&asal=ppm.php&awal=$AWAL')\">";  
-         print "<font face=\"arial\" size=2 >Delete</font></a><br> ";  
-     }    
-     if($data['ppm_status'] == 1) { 
-        print "<a href=\"javascript:editWindow('ppm.php?id=$data[ppm_seqn]&proc=kirim&asal=ppm.php&awal=$AWAL')\">"; 
-        print "<font face=\"arial\" size=2 ><input type=\"button\" value=\"Kirim\" style=\"background-color:  #9cfecd;\"></font></a><br> ";  
-     }    
-     print "</td>\n"; 
-     print "<td align=\"left\">"; 
-     if($data['ppm_status'] == 1) {    
-        print "<a href=\"ppm_member.php?ppmid=$data[ppm_id]&proc=&asal=ppm.php&awal=$AWAL\">";
-        print "<img src=\"images/member.png\" width=\"28\">"; 
-        print "<font face=\"arial\" size=2 >Anggota</font></a><br> "; 
-        print "<a href=\"ppm_mitra.php?ppmid=$data[ppm_id]&proc=&asal=ppm.php&awal=$AWAL\">"; 
-        print "<img src=\"images/partner.png\" width=\"28\">"; 
-        print "<font face=\"arial\" size=2 >Mitra</font></a> ";
-     }    
-     print "</td>\n";   
-     print "</tr>\n";  
-   }  
-   if($no == 0) { 
-   print "<tr><td colspan=\"28\" align=\"center\"><font face=\"arial\" size=2 >No Data </font></td></tr>\n"; 
-      } 
-   print "</table><br></center>\n";  
+   if($next >= $max) {
+      $next = $AWAL;
+      $sampai = $max;
+   } else {
+      $sampai = $next;
+   }
+   $start = $AWAL + 1;
+   $display_start = $max > 0 ? $start : 0;
+   $opt = opt_clientid($conn, $filter_value);
+   $hasil = $conn->query($cmd_sql);
+?>
+<div class="toolbar-card surface-card">
+   <form class="toolbar-form" action="<?= htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') ?>" method="post">
+      <input class="form-control" type="search" name="kyw" value="<?= htmlspecialchars($kyw_value, ENT_QUOTES, 'UTF-8') ?>" placeholder="Cari ketua atau judul">
+      <select class="form-select" name="filter"><?= $opt ?></select>
+      <button class="btn btn-primary btn-icon" type="submit" name="qry" value="Search">
+         <i class="bi bi-search"></i> Cari
+      </button>
+      <?php if($filter_value != "" || $kyw_value != ""): ?>
+         <a class="btn btn-light" href="ppm.php">Reset</a>
+      <?php endif; ?>
+   </form>
+   <div class="toolbar-meta">
+      <i class="bi bi-list-ul"></i>
+      <?= $display_start ?>–<?= $sampai ?> dari <?= $max ?> usulan
+   </div>
+</div>
+
+<div class="surface-card table-card">
+   <div class="table-responsive">
+      <table class="table-modern">
+         <thead>
+            <tr>
+               <th class="cell-index">No</th>
+               <th>Skema</th>
+               <th>Ketua</th>
+               <th>NIDN</th>
+               <th>Program Studi</th>
+               <th>Judul</th>
+               <th>Usulan Dokumen</th>
+               <th>Status</th>
+               <th>Action</th>
+               <th>Kelengkapan</th>
+            </tr>
+         </thead>
+         <tbody>
+            <?php
+            $no = $AWAL;
+            while($data = $hasil->fetch_assoc()) {
+               $no++;
+               $nama_project = get_project_name2($conn, $data['ppm_project']);
+               $prodi = prodi_name($conn, $data['ppm_prodi']);
+               $fakultas = fakultas_name($conn, $data['ppm_fakultas']);
+               $sts = status_proposal($data['ppm_status']);
+               $status_key = 'neutral';
+               switch((string)$data['ppm_status']) {
+                  case '0': $status_key = 'rejected'; break;
+                  case '1': $status_key = 'draft'; break;
+                  case '2': $status_key = 'terkirim'; break;
+                  case '3': $status_key = 'review'; break;
+                  case '4': $status_key = 'end-review'; break;
+                  case '5': $status_key = 'not-pass'; break;
+                  case '6': $status_key = 'accepted'; break;
+                  case '7': $status_key = 'kickoff'; break;
+                  case '8': $status_key = 'draft-report'; break;
+                  case '9': $status_key = 'report'; break;
+                  case '10': $status_key = 'completed'; break;
+               }
+               $edit_url = "ppm.php?id=" . $data['ppm_seqn'] . "&proc=edit&asal=ppm.php&awal=$AWAL";
+               $delete_url = "ppm.php?id=" . $data['ppm_seqn'] . "&proc=delete&asal=ppm.php&awal=$AWAL";
+               $kirim_url = "ppm.php?id=" . $data['ppm_seqn'] . "&proc=kirim&asal=ppm.php&awal=$AWAL";
+               $view_url = "ppm_view.php?id=" . $data['ppm_seqn'] . "&proc=&asal=ppm.php&awal=$AWAL";
+               $member_url = "ppm_member.php?ppmid=" . $data['ppm_id'] . "&proc=&asal=ppm.php&awal=$AWAL";
+               $mitra_url = "ppm_mitra.php?ppmid=" . $data['ppm_id'] . "&proc=&asal=ppm.php&awal=$AWAL";
+            ?>
+            <tr>
+               <td class="cell-index"><?= $no ?></td>
+               <td><span class="cell-muted"><?= htmlspecialchars($nama_project, ENT_QUOTES, 'UTF-8') ?></span></td>
+               <td>
+                  <div class="cell-title"><?= htmlspecialchars($data['ppm_ketua'], ENT_QUOTES, 'UTF-8') ?></div>
+               </td>
+               <td><span class="cell-muted"><?= htmlspecialchars($data['ppm_ketua_nidn'], ENT_QUOTES, 'UTF-8') ?></span></td>
+               <td>
+                  <div><?= htmlspecialchars($prodi, ENT_QUOTES, 'UTF-8') ?></div>
+                  <div class="cell-subtitle"><?= htmlspecialchars($fakultas, ENT_QUOTES, 'UTF-8') ?></div>
+               </td>
+               <td><div class="cell-title"><?= htmlspecialchars($data['ppm_judul'], ENT_QUOTES, 'UTF-8') ?></div></td>
+               <td>
+                  <?php if($data['ppm_uploadfile'] != ""): ?>
+                     <div class="doc-links">
+                        <?php foreach(explode(";", $data['ppm_uploadfile']) as $nilai): ?>
+                           <?php
+                           $extfile = strtolower(pathinfo($nilai, PATHINFO_EXTENSION));
+                           $doc_icon = 'bi-file-earmark';
+                           if($extfile == 'pdf') { $doc_icon = 'bi-file-earmark-pdf'; }
+                           elseif($extfile == 'doc' || $extfile == 'docx') { $doc_icon = 'bi-file-earmark-word'; }
+                           elseif($extfile == 'xls' || $extfile == 'xlsx') { $doc_icon = 'bi-file-earmark-excel'; }
+                           elseif($extfile == 'jpg' || $extfile == 'jpeg' || $extfile == 'png' || $extfile == 'gif') { $doc_icon = 'bi-file-earmark-image'; }
+                           ?>
+                           <a class="doc-link" href="<?= htmlspecialchars($nilai, ENT_QUOTES, 'UTF-8') ?>" target="_blank">
+                              <i class="bi <?= $doc_icon ?>"></i> <?= htmlspecialchars($extfile ?: 'file', ENT_QUOTES, 'UTF-8') ?>
+                           </a>
+                        <?php endforeach; ?>
+                     </div>
+                  <?php else: ?>
+                     <span class="doc-empty">Tidak ada file</span>
+                  <?php endif; ?>
+               </td>
+               <td><span class="status-badge status-<?= $status_key ?>"><?= htmlspecialchars($sts, ENT_QUOTES, 'UTF-8') ?></span></td>
+               <td>
+                  <div class="action-stack">
+                     <?php if($edit == 1 AND $data['ppm_status'] == 1): ?>
+                        <a class="action-link" href="javascript:editWindow('<?= htmlspecialchars($edit_url, ENT_QUOTES, 'UTF-8') ?>')"><i class="bi bi-pencil"></i> Edit</a>
+                     <?php endif; ?>
+                     <?php if($view == 1): ?>
+                        <a class="action-link" href="<?= htmlspecialchars($view_url, ENT_QUOTES, 'UTF-8') ?>"><i class="bi bi-eye"></i> View</a>
+                     <?php endif; ?>
+                     <?php if($delete == 1 AND $data['ppm_status'] == 1): ?>
+                        <a class="action-link action-link--danger" href="javascript:editWindow('<?= htmlspecialchars($delete_url, ENT_QUOTES, 'UTF-8') ?>')"><i class="bi bi-trash"></i> Delete</a>
+                     <?php endif; ?>
+                     <?php if($data['ppm_status'] == 1): ?>
+                        <a class="action-link action-link--success" href="javascript:editWindow('<?= htmlspecialchars($kirim_url, ENT_QUOTES, 'UTF-8') ?>')"><i class="bi bi-send"></i> Kirim</a>
+                     <?php endif; ?>
+                  </div>
+               </td>
+               <td>
+                  <?php if($data['ppm_status'] == 1): ?>
+                     <div class="completeness-links">
+                        <a href="<?= htmlspecialchars($member_url, ENT_QUOTES, 'UTF-8') ?>"><i class="bi bi-people"></i> Anggota</a>
+                        <a href="<?= htmlspecialchars($mitra_url, ENT_QUOTES, 'UTF-8') ?>"><i class="bi bi-building"></i> Mitra</a>
+                     </div>
+                  <?php else: ?>
+                     <span class="doc-empty">—</span>
+                  <?php endif; ?>
+               </td>
+            </tr>
+            <?php } ?>
+            <?php if($no == $AWAL): ?>
+               <tr>
+                  <td colspan="10">
+                     <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        Tidak ada usulan yang sesuai dengan pencarian.
+                     </div>
+                  </td>
+               </tr>
+            <?php endif; ?>
+         </tbody>
+      </table>
+   </div>
+   <div class="pagination-bar">
+      <div class="pagination-bar__info">Menampilkan <?= $display_start ?>–<?= $sampai ?> dari <?= $max ?> data</div>
+      <div class="pagination-bar__actions">
+         <form action="<?= htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') ?>" method="post">
+            <input type="hidden" name="awal" value="<?= $prev ?>">
+            <input type="hidden" name="filter" value="<?= htmlspecialchars($filter_value, ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="kyw" value="<?= htmlspecialchars($kyw_value, ENT_QUOTES, 'UTF-8') ?>">
+            <button class="btn btn-light btn-icon" type="submit" name="qry" value="<" <?= $AWAL <= 0 ? 'disabled' : '' ?>>
+               <i class="bi bi-chevron-left"></i> Sebelumnya
+            </button>
+         </form>
+         <form action="<?= htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') ?>" method="post">
+            <input type="hidden" name="awal" value="<?= $next ?>">
+            <input type="hidden" name="filter" value="<?= htmlspecialchars($filter_value, ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="kyw" value="<?= htmlspecialchars($kyw_value, ENT_QUOTES, 'UTF-8') ?>">
+            <button class="btn btn-light btn-icon" type="submit" name="qry" value=">" <?= $sampai >= $max ? 'disabled' : '' ?>>
+               Berikutnya <i class="bi bi-chevron-right"></i>
+            </button>
+         </form>
+      </div>
+   </div>
+</div>
+<?php
+
 }   
 //-------------------------------------------
 //  FUNCTION ADD DATA HANDLER
@@ -1639,5 +1733,11 @@ $pdf->SetFont('Arial','',$fontsize);
 $pdf->Output("Out_ppm.pdf","D");
 //-------------------------------------------
 }   
-
+if ($proc != "excel" AND $proc != "pdf" AND $proc != "pdf_view") {
+?>
+</div>
+</body>
+</html>
+<?php
+}
 ?>
