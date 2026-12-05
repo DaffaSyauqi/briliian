@@ -1,165 +1,139 @@
 <?php
- session_start();
+session_start();
 
- $userid= $_SESSION['str_user_id'] ?? '';
- $type_user=$_SESSION['type_user'] ?? '';
- $nama=$_SESSION['nama_agent'] ?? '';
-?>
-<!doctype html>
-<html lang=''>
-<head>
-   <meta charset='utf-8'>
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link rel="stylesheet" href="cssmenu/styles.css">
-   <script src="cssmenu/jquery-latest.min.js" type="text/javascript"></script>
-   <script src="cssmenu/script.js"></script>
-   <title>CSS MenuMaker</title>
-</head>
-<body>
-<script>
-function showUser(str) {
-  if (str=="") {
-    document.getElementById("txtHint").innerHTML="";
-    return;
-  }
-  var xmlhttp=new XMLHttpRequest();
-  xmlhttp.onreadystatechange=function() {
-    if (this.readyState==4 && this.status==200) {
-      document.getElementById("txtHint").innerHTML=this.responseText;
-      location.reload()
-    }
-  }
-  xmlhttp.open("GET","rolechange.php?q="+str,true);
-  xmlhttp.send();
-}
-</script>
-<?php 
+$userid = $_SESSION['str_user_id'] ?? '';
+$type_user = $_SESSION['type_user'] ?? '';
+$nama = $_SESSION['nama_agent'] ?? '';
+
 include "config/db_function.php";
 include "include_function.php";
-$conn=db_function();
-$nama_app=get_application_name($conn);
-$desc_app=get_application_description($conn);
-$logo_app=get_application_logo($conn);
-$logo_company=get_company_logo($conn);
-$module_name="menu_atas";
-?>
-<table width="100%" bgcolor="#0a4595">
-<!-- <table width="100%" background="images/abstractorange.jpg"> -->
-<tr><td>
-<?php 
-echo "<img src='images/$logo_app' height='60'></TD>";
-echo "<TD><font face='arial' size='5' color='white'>$nama_app<br></font><font face='arial' size='2' color='white'>$desc_app</font></td>"; 
-// echo "<TD align='RIGHT'><img src='images/$logo_company' height='60'>&nbsp;<br>"; 
- $mnatas = $_REQUEST['mnatas'] ?? '';
-?>
-</td></tr>
-</table>
-<div id='cssmenu'>
-<ul>
-<?php
- if(isset($_SESSION['str_user_id']))
- {
-    $userid = $_SESSION['str_user_id'];
-   //print "<center><br><hr><br>You are not authorized, Please login first<hr><br></center>";
-   //exit;
 
-    if ($mnatas == "home" OR $mnatas == "") {
-       print " <li class='active'><a href='index.php?mnid=home' target='_parent'>Home</a></li>\n";
+$conn = db_function();
+$nama_app = get_application_name($conn);
+$desc_app = get_application_description($conn);
+$mnatas = $_REQUEST['mnatas'] ?? '';
+$optrule = opt_user_roles($conn, $userid, $type_user);
+$is_admin = $type_user == "Admin" || $type_user == "admin" || $type_user == "Superuser";
+$campus_logo = "images/ypkp3.png";
+$app_logo = "images/cropped-LPPM.png";
+
+$nav_items = [];
+
+if (isset($_SESSION['str_user_id'])) {
+    $nav_items[] = ['id' => 'home', 'label' => 'Home', 'icon' => 'bi-house-door'];
+    $nav_items[] = ['id' => 'dosen', 'label' => 'Dosen', 'icon' => 'bi-person-badge'];
+    $nav_items[] = ['id' => 'project', 'label' => 'Skema', 'icon' => 'bi-diagram-3'];
+    $nav_items[] = ['id' => 'usulan', 'label' => 'Usulan', 'icon' => 'bi-file-earmark-text'];
+    if ($is_admin) {
+        $nav_items[] = ['id' => 'proposal', 'label' => 'Proposal', 'icon' => 'bi-clipboard-check'];
     }
-    else {
-       print " <li ><a href='index.php?mnid=home' target='_parent'>Home</a></li>\n";
+    $nav_items[] = ['id' => 'review', 'label' => 'Review', 'icon' => 'bi-search'];
+    $nav_items[] = ['id' => 'report', 'label' => 'Laporan', 'icon' => 'bi-bar-chart'];
+    if ($is_admin) {
+        $nav_items[] = ['id' => 'admin', 'label' => 'Admin', 'icon' => 'bi-sliders'];
     }
-    if ($mnatas == "dosen") {
-      print " <li class='active'><a href='index.php?mnid=dosen' target='_parent'>Dosen</a></li>\n";
-    }
-    else {
-      print " <li><a href='index.php?mnid=dosen' target='_parent'>Dosen</a></li>\n";
-    } 
-    //--------------
-    if ($mnatas == "project") {
-       print " <li class='active'><a href='index.php?mnid=project' target='_parent'>Skema</a></li>\n";
-    }
-    else {
-      print " <li><a href='index.php?mnid=project' target='_parent'>Skema</a></li>\n";
-    } 
-    //--------------
-    if ($mnatas == "usulan") {
-       print " <li class='active'><a href='index.php?mnid=usulan' target='_parent'>Usulan</a></li>\n";
-    }
-    else {
-      print " <li><a href='index.php?mnid=usulan' target='_parent'>Usulan</a></li>\n";
-    } 
-     //--------------
-    if($type_user == "Admin" OR $type_user == "admin" OR $type_user == "Superuser"   ) { 
-      if ($mnatas == "proposal") {
-         print " <li class='active'><a href='index.php?mnid=proposal' target='_parent'>Proposal</a></li>\n";
-      }
-      else {
-         print " <li><a href='index.php?mnid=proposal' target='_parent'>Proposal</a></li>\n";
-      } 
-    }
-    //--------------
-    
-    if ($mnatas == "review") {
-      print " <li class='active'><a href='index.php?mnid=review' target='_parent'>Review</a></li>\n";
-    }
-    else {
-      print " <li><a href='index.php?mnid=review' target='_parent'>Review</a></li>\n";
-    }      
-    //--------------
-    if ($mnatas == "report") {
-      print " <li class='active'><a href='index.php?mnid=report' target='_parent'>Laporan</a></li>\n";
-    }
-    else {
-      print " <li><a href='index.php?mnid=report' target='_parent'>Laporan</a></li>\n";
-    } 
-  
-    if($type_user == "Admin" OR $type_user == "admin" OR $type_user == "Superuser"   ) {
-       if ($mnatas == "admin" ) {
-          print " <li class='active'><a href='index.php?mnid=admin' target='_parent'>Admin</a></li>\n";
-       }
-       else {
-         print " <li ><a href='index.php?mnid=admin' target='_parent'>Admin</a></li>\n";
-       } 
-    }
-    //--------------
-    //print "   <li><a href='logout.php' target='_parent'>Logout</a></li>\n";
-   
-    //print "   <li><a href='document/help.pdf' target='_parent'>Help</a></li>\n";
-    //--------------
-    if ($mnatas == "help") {
-      print " <li class='active'><a href='index.php?mnid=help' target='_parent'>Help</a></li>\n";
-    }
-    else {
-      print " <li><a href='index.php?mnid=help' target='_parent'>Help</a></li>\n";
-    }
-    //--------------
-     //print "   <li><a href='about_program.php' target='_parent'>User:$userid $type_user</a></li>\n";
-    if ($mnatas == "about") {
-      print " <li class='active'><a href='index.php?mnid=about' target='_parent'>User:$userid $type_user</a></li>\n";
-    }
-    else {
-      print " <li><a href='index.php?mnid=about' target='_parent'>User:$userid $type_user</a></li>\n";
-    }
-    $optrule = opt_user_roles($conn,$userid,$type_user);
-    print "<div id=\"txtHint\"><font size=\"2\">Peran User</font></div>";
-    print "<form>";
-    print "<select name=\"role\" onchange=\"showUser(this.value)\">\n";
-    print "$optrule";
-    print "</select>";
-    print "</form>";
-    //print "<div id=\"txtHint\">Peran User</div>";
-    print "</ul>\n";
-  }
-  else {
-    print "&nbsp;";
-  }
+    $nav_items[] = ['id' => 'help', 'label' => 'Help', 'icon' => 'bi-question-circle'];
+    $nav_items[] = ['id' => 'about', 'label' => $userid . ' · ' . $type_user, 'icon' => 'bi-person-circle'];
+}
 ?>
- 
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title><?= htmlspecialchars($nama_app, ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261205-14">
+    <script>
+    function showUser(str) {
+        if (str === "") {
+            return;
+        }
 
-   
-</div>
+        var xmlhttp = new XMLHttpRequest();
+        xmlhttp.onreadystatechange = function () {
+            if (this.readyState === 4 && this.status === 200) {
+                if (window.parent && window.parent !== window) {
+                    window.parent.location.reload();
+                } else {
+                    window.location.reload();
+                }
+            }
+        };
+        xmlhttp.open("GET", "rolechange.php?q=" + encodeURIComponent(str), true);
+        xmlhttp.send();
+    }
+    </script>
+</head>
+<body class="header-page">
+    <header class="app-header">
+        <div class="app-header__top">
+            <a class="brand" href="index.php?mnid=home" target="_parent" aria-label="Beranda">
+                <img class="brand-logo" src="<?= $campus_logo ?>" alt="Universitas Sangga Buana">
+                <span class="brand-divider"></span>
+                <img class="brand-logo brand-logo--app" src="<?= $app_logo ?>" alt="LPPM">
+                <span class="brand-copy">
+                    <strong><?= htmlspecialchars($nama_app, ENT_QUOTES, 'UTF-8') ?></strong>
+                    <small><?= htmlspecialchars($desc_app, ENT_QUOTES, 'UTF-8') ?></small>
+                </span>
+            </a>
+            <?php if (isset($_SESSION['str_user_id'])): ?>
+                <div class="app-header__actions">
+                    <div class="user-chip">
+                        <span class="user-chip__icon"><i class="bi bi-person"></i></span>
+                        <span class="user-chip__copy">
+                            <strong><?= htmlspecialchars($nama, ENT_QUOTES, 'UTF-8') ?></strong>
+                            <small><?= htmlspecialchars($type_user, ENT_QUOTES, 'UTF-8') ?></small>
+                        </span>
+                    </div>
+                    <form class="role-form" onsubmit="return false;">
+                        <label for="role">Peran</label>
+                        <select class="form-select form-select-sm" id="role" name="role" onchange="showUser(this.value)">
+                            <?= $optrule ?>
+                        </select>
+                    </form>
+                    <a class="btn-logout" href="logout.php" target="_parent" title="Keluar">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Keluar</span>
+                    </a>
+                </div>
+            <?php endif; ?>
+        </div>
+        <nav class="app-nav" aria-label="Menu utama">
+            <div class="nav-scroll">
+                <?php foreach ($nav_items as $item): ?>
+                    <?php
+                    $is_active = $mnatas == $item['id'] || ($item['id'] == 'home' && $mnatas == '');
+                    ?>
+                    <a class="<?= $is_active ? 'active' : '' ?>" href="index.php?mnid=<?= urlencode($item['id']) ?>" target="_parent">
+                        <i class="bi <?= $item['icon'] ?>"></i>
+                        <?= htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8') ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </nav>
+    </header>
+    <script>
+    (function () {
+        function syncHeight() {
+            if (!window.parent || window.parent === window) {
+                return;
+            }
 
+            window.parent.postMessage({
+                type: "app-header-height",
+                height: document.documentElement.scrollHeight
+            }, window.location.origin);
+        }
+
+        window.addEventListener("load", syncHeight);
+
+        if (typeof ResizeObserver !== "undefined") {
+            new ResizeObserver(syncHeight).observe(document.body);
+        }
+    })();
+    </script>
 </body>
-<html>
+</html>

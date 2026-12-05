@@ -779,133 +779,94 @@ function list_data($conn,$filter,$kyw,$AWAL,$JUM,$ACL) {
    print "<input type=\"submit\" name=\"qry\" value=\">\">\n"; 
    print "</form>\n"; 
    print "</td></tr></table>\n";  
-   print "<table border=0 style=\"border-collapse:collapse\" cellpadding=\"5\" width=\"100%\"> \n"; 
-   
-   $jml = 0;
-   $no = $AWAL;   
-   $baris = 0;   
-   while($data=$hasil->fetch_assoc()) 
-   {  
-       $no++;  
-        if ($baris== 0) {  
-          $baris = 1;   
-            print "<tr onMouseOver=\"this.bgColor='gold';\" onMouseOut=\"this.bgColor='#FFFFFF';\" bgcolor=\"#FFFFFF\">";    
-         }  
-         else {   
-            $baris = 0;   
-             print "<tr onMouseOver=\"this.bgColor='gold';\" onMouseOut=\"this.bgColor='#F0F0F0';\" bgcolor=\"#F0F0F0\">";    
-          } 
-     print "<td><table border=1 style=\"border-collapse:collapse\" cellpadding=\"5\" width=\"100%\">";
-     if($data['dosen_photo'] == "") {
-       $photo = "photo_dosen/photo_not_available.png";
-     } else {
-       $photo = $data['dosen_photo'];
-     }
-     if($type_user == "admin" OR $type_user == "Dosen" )  {
-          print "<tr ><td valign=\"top\" align=\"center\" rowspan=12 width=\"100\">";
-     } else {
-          print "<tr><td valign=\"top\" align=\"center\" rowspan=5 width=\"100\">";
-     }
-     print "<font size=2 face=\"arial\" ><img src=\"$photo\" width=\"80\"></font></td> \n"; 
-     print "<td valign=\"top\" width=\"120\" bgcolor=\"#85FCF0\"><font size=2 face=\"arial\" >No</td>";   
-     print "<td valign=\"top\" width=\"200\" bgcolor=\"#85FCF0\"><font size=2 face=\"arial\" >$no</font></td>";
-     print "<td valign=\"top\" bgcolor=\"#85FCF0\"><font size=2 face=\"arial\" ><b>Dosen Expertise</b></td>";
-     print "</tr>"; 
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_id]</font></td> \n"; 
-     $nama_prodi=prodi_name($conn,$data['dosen_prodi']); 
-     
-     print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>Program Studi</b></td>";
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >$nama_prodi</font></td>";
-     $expertise = nl2br($data['dosen_expertise']);
-     if($type_user == "admin" OR $type_user == "Dosen")  {
-       print "<td valign=\"top\" rowspan=9><font size=2 face=\"courier\" >$expertise</font></td>";
-     } else {
-       print "<td valign=\"top\" rowspan=3><font size=2 face=\"courier\" >$expertise</font></td>";
-     }
-     print "</tr> \n";  
-     print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>Nama Dosen</b></td>";
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_title_depan] $data[dosen_name], $data[dosen_title]</font></td></tr> \n";  
-    // print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_title]</font></td> \n";  
-    // print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_photo]</font></td> \n"; 
-     print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>Jabatan</b></td>"; 
-     $nama_pangkat = pangkat_name($conn,$data['dosen_jabatan']);
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >$nama_pangkat</font></td></tr> \n"; 
-     if($type_user == "admin" OR $type_user == "Dosen") {
-       print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>NIDN</b></td>"; 
-       print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_NIDN]</font></td></tr> \n"; 
-       print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>NIK</b></td>"; 
-       print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_NIK]</font></td></tr> \n"; 
-       print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>Handphone</b></td>";  
-       print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_celular]</font></td></tr> \n"; 
-       print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>Alamat</b></td>";  
-       print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_alamat]</font></td></tr> \n";  
-       print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>Email</b></td>";  
-       print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_email]</font></td></tr> \n"; 
-       print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>Update</b></td>"; 
-       print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_tm]</font></td></tr> \n"; 
-       print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>Input Oleh</b></td>";  
-       print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_opr]</font></td></tr> \n";
-     } 
-     print "<tr><td valign=\"top\"><font size=2 face=\"arial\" ><b>Status</b></td>"; 
-     //$jml = jumlah_bimbingan_dosen($conn,$data['dosen_id']); 
-     print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_status]   </font></td> \n";
-     //print "<tr><td valign=\"top\"><font size=2 face=\"arial\" >Dosen Expertise</td>"; 
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >$data[dosen_expertise]</font></td></tr> \n"; 
-      
-     //print "<td valign=\"top\"><font size=2 face=\"arial\" >Action</td>";  
-     $dosen_userid=get_dosen_userid($conn,$data['dosen_id']);
-     print "<td><font face=\"arial\" size=2 >";
-     if($type_user == "admin" OR $type_user == "Superuser") {
-        if($edit == 1) { 
-          print "&nbsp;&nbsp;<a href=\"javascript:editWindow('dosen.php?id=$data[dosen_id]&proc=edit&asal=dosen.php&awal=$AWAL&filter=$filter')\">";  
-          print "Edit</a> "; 
-        } 
-        if($view == 1) { 
-          print "&nbsp;&nbsp;<a href=\"javascript:editWindow('dosen.php?id=$data[dosen_id]&proc=viewdetail&asal=dosen.php&awal=$AWAL&filter=$filter')\">";  
-          print "View</a> &nbsp;&nbsp; ";
-        }
-        print "<b>Jumlah Bimbingan:</b> $jml  &nbsp;&nbsp;";
-        print "User ID: ";
-        if($dosen_userid <> "") {
-          print "<b>$dosen_userid</b>&nbsp;&nbsp;";
-          print " <a href=\"javascript:editWindow('admin_user.php?proc=change_pasword&id=$data[dosen_id]&asal=dosen.php&src=dosen&group=Dosen&nama=$data[dosen_name]&filter=$filter&awal=$AWAL')\">";  
-          print "<font face=\"arial\"><img src=\"images/lock_key_icon.png\" width=\"28\">Change Password</a>&nbsp;";
-        }
-        else {
-          //print " - <a href=\"create_user_dosen_login.php\">Create UserID</a>";
-          print "- <a href=\"javascript:editWindow('create_user_dosen_login.php?id=$data[dosen_id]&asal=dosen.php&src=dosen&group=Dosen&nama=$data[dosen_name]&prodi=$data[dosen_prodi]&filter=$filter&awal=$AWAL')\">";  
-          print "<font face=\"arial\"><img src=\"images/user3.png\" width=\"28\">Create UserID</a>&nbsp;";
-        }
-        print "</font>";
-     } 
-     else {
-         // Jika user adalah dosennya sendiri
-         if ($_SESSION['type_user'] == "Dosen") {
-              
-              $dosen_id=dosen_name_from_userid($conn,$_SESSION['str_user_id']);
-              if($data['dosen_id'] == $dosen_id) {
-                  print "&nbsp;&nbsp;<a href=\"javascript:editWindow('dosen.php?id=$data[dosen_id]&proc=edit&asal=dosen.php&filter=$filter&awal=$AWAL')\">";  
-                  print "<font face=\"arial\" size=2 >Edit</font></a> ";  
-                  print "&nbsp;&nbsp;<a href=\"javascript:editWindow('dosen.php?id=$data[dosen_id]&proc=viewdetail&asal=dosen.php&filter=$filter&awal=$AWAL')\">";  
-                  print "<font face=\"arial\" size=2 >View</a> &nbsp;&nbsp;<b>Jumlah Bimbingan:</b> $jml  &nbsp;&nbsp;";
-                  print "User ID: ";
-                  print "<b>$dosen_userid</b>&nbsp;&nbsp;";
-                  print " <a href=\"javascript:editWindow('admin_user.php\?proc=change_pasword&id=$data[dosen_id]&asal=dosen.php&src=dosen&group=Dosen&nama=$data[dosen_name]&filter=$filter&awal=$AWAL')\">";  
-                  print "<font face=\"arial\"><img src=\"images/lock_key_icon.png\" width=\"28\">Change Password</a>&nbsp;";
-              }
-         }
+   print "<div class=\"surface-card table-card\">\n";
+   print "  <div class=\"table-responsive\">\n";
+   print "    <table class=\"table-modern\">\n";
+   print "      <thead><tr>\n";
+   print "        <th class=\"cell-index\">No</th>\n";
+   print "        <th>Dosen</th>\n";
+   print "        <th>NIDN</th>\n";
+   print "        <th>Program Studi</th>\n";
+   print "        <th>Jabatan</th>\n";
+   print "        <th>Status</th>\n";
+   print "        <th>User</th>\n";
+   print "        <th>Action</th>\n";
+   print "      </tr></thead><tbody>\n";
 
-     } 
-     if ($type_user=="admin") {
-        print "&nbsp;&nbsp;<a href=\"javascript:editWindow('dosen.php?id=$data[dosen_id]&proc=delete&asal=dosen.php&awal=$AWAL')\">";  
-        print "<font face=\"arial\" size=2 >Delete</font></a> ";
-     }  
-     print "</td>\n";  
-     print "</tr>\n";
-     print "</table>\n";   
-     print "</td></tr>\n"; 
-   }  
-   print "</table><br></center>\n";  
+   $self_dosen_id = "";
+   if (($_SESSION['type_user'] ?? '') == "Dosen") {
+       $self_dosen_id = dosen_name_from_userid($conn, $_SESSION['str_user_id']);
+   }
+
+   $no = $AWAL;
+   while ($data = $hasil->fetch_assoc()) {
+       $no++;
+       $photo = $data['dosen_photo'] == "" ? "photo_dosen/photo_not_available.png" : $data['dosen_photo'];
+       $nama_prodi = prodi_name($conn, $data['dosen_prodi']);
+       $nama_pangkat = pangkat_name($conn, $data['dosen_jabatan']);
+       $dosen_userid = get_dosen_userid($conn, $data['dosen_id']);
+       $nama_dosen = trim(($data['dosen_title_depan'] ?? '') . " " . $data['dosen_name'] . (($data['dosen_title'] ?? '') != "" ? ", " . $data['dosen_title'] : ""));
+       $expertise = trim(strip_tags($data['dosen_expertise'] ?? ""));
+       $status = strtoupper(trim($data['dosen_status'] ?? ""));
+       $status_key = $status == "TETAP" ? "accepted" : "neutral";
+       $edit_url = "dosen.php?id=" . $data['dosen_id'] . "&proc=edit&asal=dosen.php&awal=$AWAL&filter=$filter";
+       $view_url = "dosen.php?id=" . $data['dosen_id'] . "&proc=viewdetail&asal=dosen.php&awal=$AWAL&filter=$filter";
+       $password_url = "admin_user.php?proc=change_pasword&id=" . $data['dosen_id'] . "&asal=dosen.php&src=dosen&group=Dosen&nama=" . urlencode($data['dosen_name']) . "&filter=$filter&awal=$AWAL";
+       $create_user_url = "create_user_dosen_login.php?id=" . $data['dosen_id'] . "&asal=dosen.php&src=dosen&group=Dosen&nama=" . urlencode($data['dosen_name']) . "&prodi=" . $data['dosen_prodi'] . "&filter=$filter&awal=$AWAL";
+       $delete_url = "dosen.php?id=" . $data['dosen_id'] . "&proc=delete&asal=dosen.php&awal=$AWAL";
+       $can_manage = ($type_user == "admin" || $type_user == "Superuser");
+       $can_self_edit = ($self_dosen_id != "" && $data['dosen_id'] == $self_dosen_id);
+
+       print "<tr>";
+       print "<td class=\"cell-index\">$no</td>";
+       print "<td><div class=\"dosen-cell\"><img class=\"dosen-avatar\" src=\"" . htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') . "\" alt=\"\"><div><div class=\"cell-title\">" . htmlspecialchars($nama_dosen, ENT_QUOTES, 'UTF-8') . "</div>";
+       if ($expertise != "") {
+           print "<div class=\"cell-subtitle\">" . htmlspecialchars($expertise, ENT_QUOTES, 'UTF-8') . "</div>";
+       }
+       print "</div></div></td>";
+       print "<td><span class=\"cell-muted\">" . htmlspecialchars($data['dosen_NIDN'], ENT_QUOTES, 'UTF-8') . "</span></td>";
+       print "<td><div>" . htmlspecialchars($nama_prodi, ENT_QUOTES, 'UTF-8') . "</div><div class=\"cell-subtitle\">" . htmlspecialchars($data['dosen_email'], ENT_QUOTES, 'UTF-8') . "</div></td>";
+       print "<td>" . htmlspecialchars($nama_pangkat, ENT_QUOTES, 'UTF-8') . "</td>";
+       print "<td><span class=\"status-badge status-$status_key\">" . htmlspecialchars($status != "" ? $status : "—", ENT_QUOTES, 'UTF-8') . "</span></td>";
+       print "<td>";
+       if ($dosen_userid != "") {
+           print "<span class=\"cell-muted\">" . htmlspecialchars($dosen_userid, ENT_QUOTES, 'UTF-8') . "</span>";
+       } else {
+           print "<span class=\"doc-empty\">Belum ada</span>";
+       }
+       print "</td>";
+       print "<td><div class=\"action-stack\">";
+
+       if ($can_manage) {
+           if ($edit == 1) {
+               print "<a class=\"action-link\" href=\"javascript:editWindow('" . htmlspecialchars($edit_url, ENT_QUOTES, 'UTF-8') . "')\"><i class=\"bi bi-pencil\"></i> Edit</a>";
+           }
+           if ($view == 1) {
+               print "<a class=\"action-link\" href=\"javascript:editWindow('" . htmlspecialchars($view_url, ENT_QUOTES, 'UTF-8') . "')\"><i class=\"bi bi-eye\"></i> View</a>";
+           }
+           if ($dosen_userid != "") {
+               print "<a class=\"action-link\" href=\"javascript:editWindow('" . htmlspecialchars($password_url, ENT_QUOTES, 'UTF-8') . "')\"><i class=\"bi bi-key\"></i> Change Password</a>";
+           } else {
+               print "<a class=\"action-link\" href=\"javascript:editWindow('" . htmlspecialchars($create_user_url, ENT_QUOTES, 'UTF-8') . "')\"><i class=\"bi bi-person-plus\"></i> Create UserID</a>";
+           }
+           if ($type_user == "admin") {
+               print "<a class=\"action-link action-link--danger\" href=\"javascript:editWindow('" . htmlspecialchars($delete_url, ENT_QUOTES, 'UTF-8') . "')\"><i class=\"bi bi-trash\"></i> Delete</a>";
+           }
+       } elseif ($can_self_edit) {
+           print "<a class=\"action-link\" href=\"javascript:editWindow('" . htmlspecialchars($edit_url, ENT_QUOTES, 'UTF-8') . "')\"><i class=\"bi bi-pencil\"></i> Edit</a>";
+           print "<a class=\"action-link\" href=\"javascript:editWindow('" . htmlspecialchars($view_url, ENT_QUOTES, 'UTF-8') . "')\"><i class=\"bi bi-eye\"></i> View</a>";
+           if ($dosen_userid != "") {
+               print "<a class=\"action-link\" href=\"javascript:editWindow('" . htmlspecialchars($password_url, ENT_QUOTES, 'UTF-8') . "')\"><i class=\"bi bi-key\"></i> Change Password</a>";
+           }
+       }
+
+       print "</div></td>";
+       print "</tr>";
+   }
+
+   print "</tbody></table>\n";
+   print "  </div>\n";
+   print "</div>\n";
 }   
 
 //-------------------------------------------
